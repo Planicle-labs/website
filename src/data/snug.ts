@@ -14,7 +14,7 @@ export const SNUG_DESCRIPTION =
   "Snug tells your shoppers which size to take in your tees, from the brand and size they already wear. A size recommendation widget for Indian Shopify t-shirt and polo brands, built to cut size returns.";
 export const SNUG_OG = { path: "/snug/og.png", width: 1200, height: 630, type: "image/png", alt: "Snug. Your size, translated." };
 
-export const DATA_SOURCE = "Garment chest, regular-fit t-shirts, from each brand’s own size chart, checked Sep 2026.";
+export const DATA_SOURCE = "Garment chest, regular-fit tees, from brand size charts, checked Sep 2026.";
 
 /** Reference brands shown in the demo (regular-fit tees, real figures). */
 export const BRANDS: Chart[] = [
@@ -77,49 +77,37 @@ export const FOUNDING = {
   gets: [
     "Your first month free",
     "We set Snug up for you",
-    "A direct line to the two founders",
+    "A direct line to both founders",
     "We add the brands your shoppers wear",
     "Featured as a founding brand",
   ],
   asks: [
     "Honest feedback",
-    "Your size-related return numbers, before and after",
-    "Permission to share the results, with your name",
+    "Size-return numbers, before and after",
+    "Permission to share results, with your name",
   ],
 };
 
 export const FAQ = [
   {
     q: "Does the shopper need a measuring tape?",
-    a: "No. They pick a brand they already own, the garment type and the size they wear in it. Snug does the measuring, using the garment charts.",
+    a: "No. They pick a tee they already own and the size they wear in it.",
   },
   {
     q: "Which brands can shoppers pick from?",
-    a: `Today: ${REFERENCE_BRANDS.slice(0, -1).join(", ")} and ${REFERENCE_BRANDS.at(-1)}, for t-shirts and polos. Founding brands can ask us to add the brands their shoppers wear.`,
+    a: `Today: ${REFERENCE_BRANDS.slice(0, -1).join(", ")} and ${REFERENCE_BRANDS.at(-1)}, for t-shirts and polos. Founding brands can request more.`,
   },
   {
     q: "How does Snug decide the size?",
-    a: "It takes the chest of the tee the shopper owns, allows for its fit to estimate their body chest, then picks the closest size on your chart for your fit. Plain arithmetic on garment measurements: the same question always gets the same answer.",
-  },
-  {
-    q: "What if a shopper is between two sizes?",
-    a: "Snug says so. Every answer carries a confidence level and a short reason, and when a shopper sits between two sizes they choose between a snug and a relaxed fit.",
-  },
-  {
-    q: "What do I need to set up?",
-    a: "Inside your Shopify admin: pick the reference brands, map your products to a garment and fit, add your size charts (there is a CSV template) and switch the widget on. For the Founding Five, we do this with you.",
+    a: "It estimates the shopper’s chest from the tee they own and its fit, then picks the closest size on your chart.",
   },
   {
     q: "Will it match my theme?",
-    a: "Yes. You can change the button text, colours and position, and how the dialog looks. The widget script is about 9.5 KB, and the dialog only loads when a shopper opens it.",
-  },
-  {
-    q: "What counts as a recommendation?",
-    a: "Each size answer a shopper gets. Starter includes 10,000 every 30 days and Growth 50,000. Above that, Enterprise is priced with you.",
+    a: "Yes. Change the button text, colours, position and the dialog’s look.",
   },
   {
     q: "Is there a free trial?",
-    a: "No, with one exception: the Founding Five get their first month free. After that it is standard pricing, and you stay only if it is working.",
+    a: "Only for the Founding Five: the first month is free, then standard pricing.",
   },
 ];
 

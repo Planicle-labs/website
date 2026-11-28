@@ -1,5 +1,5 @@
 ---
-import { BRANDS, SAMPLE_STORE, translate, DATA_SOURCE, FOUNDING } from "../../data/snug";
+import { BRANDS, SAMPLE_STORE, translate, FOUNDING } from "../../data/snug";
 import BookButton from "./BookButton.astro";
 
 // The tape runs from 90 to 124 cm. Positions are percentages along it.
@@ -33,8 +33,7 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
     </h1>
     <div class="hero__side">
       <p class="lede">
-        Shoppers know their size in the brand they already wear. Snug turns it into the right size in your tees, on your product page.
-        Built to cut size returns.
+        Shoppers name a tee they already wear. Snug gives their size in yours. Built to cut size returns.
       </p>
       <div class="hero__ctas">
         <BookButton size="lg" />
@@ -136,13 +135,15 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
 
     <div class="wrap tx__bottom">
       <p class="tx__why" data-why>
-        A size <b data-w-size>{ref.size}</b> from <b data-w-brand>{brand.name}</b> measures <b data-w-ref>{fmt(ref.chest)} cm</b> across the
-        chest. SAHAJ’s <b data-w-match>{match.size}</b> is <b data-w-mchest>{match.chest.toFixed(1)} cm</b>, the closest match, <span
-          data-w-delta>{fmt(match.delta)} cm</span
-        > away.<span class="tx__close" data-close hidden></span>
+        <b data-w-brand>{brand.name}</b> <b data-w-size>{ref.size}</b>: <b data-w-ref>{fmt(ref.chest)} cm</b> chest. SAHAJ’s <b
+          data-w-match>{match.size}</b
+        > is closest at <b data-w-mchest>{match.chest.toFixed(1)} cm</b>, <span data-w-delta>{fmt(match.delta)} cm</span> away.<span
+          class="tx__close"
+          data-close
+          hidden></span>
       </p>
       <p class="tx__note note" id="tx-note">
-        SAHAJ is a made-up sample store. Brand figures are real: {DATA_SOURCE}
+        SAHAJ is a made-up sample store. Brand figures: published size charts, Sep 2026.
       </p>
       <p class="sr-only" aria-live="polite" data-live></p>
     </div>

@@ -90,7 +90,8 @@ function reveals() {
     ".founding__terms > *",
     ".faq__grid > div:first-child",
     ".qa",
-    ".final__inner > :not(.final__title)",
+    ".ft__copy > :not(.ft__title)",
+    ".ft__stage",
   ];
   const vh = window.innerHeight;
   const targets = gsap.utils.toArray<HTMLElement>(selectors.join(",")).filter((el) => el.getBoundingClientRect().top > vh * 0.92);
@@ -276,11 +277,11 @@ function closing() {
     // A timed reveal, not a scrub: the headline sits near the bottom of the page, where a scrub
     // range may never complete, which left half the words faded.
     gsap.to(words, {
-      color: "#111111",
+      opacity: 1,
       duration: 0.6,
       ease: "power2.out",
       stagger: 0.14,
-      scrollTrigger: { trigger: ".final__title", start: "clamp(top 85%)", once: true },
+      scrollTrigger: { trigger: ".ft__title", start: "clamp(top 85%)", once: true },
     });
   }
   document.querySelectorAll<HTMLElement>(".plan__fill").forEach((fill) => {

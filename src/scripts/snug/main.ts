@@ -4,6 +4,7 @@
  */
 import { initBooking } from "../booking";
 import { initChrome, initNavSpy, initWalk } from "./chrome";
+import { initFooter } from "./footer";
 import { initTranslator } from "./translator";
 
 const html = document.documentElement;
@@ -30,6 +31,7 @@ requestAnimationFrame(() =>
     initChrome();
     initWalk();
     initNavSpy();
+    initFooter();
 
     if (!html.classList.contains("motion")) return;
     const start = () => {

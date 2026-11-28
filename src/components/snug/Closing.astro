@@ -3,7 +3,6 @@ import { PLANS, FOUNDING, FAQ } from "../../data/snug";
 import BookButton from "./BookButton.astro";
 
 const maxAllowance = 50000;
-const taglineWords = "Measure twice. Ship once.".split(" ");
 ---
 
 <section class="pricing" id="pricing" aria-labelledby="pricing-title">
@@ -11,7 +10,7 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
     <div class="pricing__head">
       <p class="eyebrow">Pricing</p>
       <h2 id="pricing-title" class="h2">Priced by answers given.</h2>
-      <p class="body-l">A recommendation is one size answer for one shopper. Billed through Shopify every 30 days.</p>
+      <p class="body-l">One recommendation, one size answer. Billed through Shopify.</p>
     </div>
     <ul class="plans" role="list">
       {
@@ -27,7 +26,6 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
             </div>
             <p class="plan__allow">
               <b>{p.allowanceLabel}</b> {p.note}
-              {p.allowance ? " every 30 days" : ""}
             </p>
             <div class="plan__cta">
               <BookButton size="md" tone={p.name === "Growth" ? "ink" : "outline"} label={p.allowance ? "Book a call" : "Talk to us"} />
@@ -36,7 +34,7 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
         ))
       }
     </ul>
-    <p class="pricing__note"><span class="tagpill mono-s">Founding Five</span>First month free. There’s no free trial otherwise.</p>
+    <p class="pricing__note"><span class="tagpill mono-s">Founding Five</span>First month free.</p>
   </div>
 </section>
 
@@ -45,10 +43,7 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
     <div class="founding__head">
       <p class="eyebrow eyebrow--y">Founding Five</p>
       <h2 id="founding-title" class="h2">Five brands. <span class="hl">First month free.</span></h2>
-      <p class="body-l">
-        We’re launching Snug with five Indian t-shirt brands on Shopify. You get a direct line to the two of us. We get honest feedback from
-        people who sell tees every day.
-      </p>
+      <p class="body-l">We’re launching with five Indian t-shirt brands on Shopify.</p>
     </div>
     <div class="spots">
       <p class="spots__count"><b>{FOUNDING.open}</b> of {FOUNDING.total} spots open</p>
@@ -73,7 +68,7 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
         <ul class="ticks ticks--ask" role="list">{FOUNDING.asks.map((g) => <li>{g}</li>)}</ul>
       </div>
       <div class="founding__cta">
-        <p>After the month it’s standard pricing, and you stay only if it’s working.</p>
+        <p>Then standard pricing. Stay only if it’s working.</p>
         <BookButton size="lg" tone="yellow" label="Book a call" />
       </div>
     </div>
@@ -100,20 +95,6 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
           </details>
         ))
       }
-    </div>
-  </div>
-</section>
-
-<section class="final" aria-labelledby="final-title">
-  <div class="wrap final__inner">
-    <p class="eyebrow">Sell tees on Shopify?</p>
-    <h2 id="final-title" class="final__title">
-      {taglineWords.map((w, i) => (<><span class="tw">{w}</span>{i === 1 ? <br /> : " "}</>))}
-    </h2>
-    <p class="final__sub">Get the size right before the order, and every parcel makes one trip. Let’s set Snug up on your store.</p>
-    <div class="final__cta">
-      <BookButton size="lg" />
-      <p class="mono-s">30 minutes with the founders · {FOUNDING.open} of {FOUNDING.total} founding spots open</p>
     </div>
   </div>
 </section>

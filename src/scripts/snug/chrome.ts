@@ -54,7 +54,8 @@ export function initChrome() {
       else if (up || y < 80) header.classList.remove("is-hidden");
     }
     if (tape && !reduced) tape.style.transform = `translate3d(0, ${-(y % (cmPx * 5))}px, 0)`;
-    if (read) read.textContent = String(Math.round(y / cmPx));
+    // The page is one 100 cm tape: the chip reads 0 at the top and 100 at the very bottom.
+    if (read) read.textContent = String(Math.round(Math.min(1, y / max) * 100));
     // The cm chip is the scroll thumb: its place on the strip is how far down the page you are.
     if (thumb && thumbH) {
       const room = window.innerHeight - thumbH;

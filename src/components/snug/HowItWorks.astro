@@ -5,18 +5,18 @@ const asked = ["Height", "Weight", "Age", "Body shape", "A photo"];
 const steps = [
   {
     n: "01",
-    title: "Your shopper taps “Find Your Recommended Size”.",
-    body: "The button sits on your product page, under Add to cart or wherever you place it. The dialog only loads when someone opens it.",
+    title: "They tap “Find Your Recommended Size”.",
+    body: "Under Add to cart, or wherever you place it.",
   },
   {
     n: "02",
-    title: "They pick a brand, garment and size they already own.",
-    body: "Three dropdowns, built only from brands and sizes Snug has real charts for. No typing, no tape, no account.",
+    title: "They pick a tee they already own.",
+    body: "Brand, garment, size. No typing, no tape, no account.",
   },
   {
     n: "03",
-    title: "They get a size for your tee, and how sure Snug is.",
-    body: "A recommended size, how sure Snug is, and a one-line reason they can read. Then they add to cart.",
+    title: "They get their size in your tee.",
+    body: "With a confidence level and a one-line reason.",
   },
 ];
 ---
@@ -27,7 +27,7 @@ const steps = [
     <h2 id="ask-title" class="h2">One question. <span class="hl">Not a quiz.</span></h2>
     <div class="ask__grid">
       <div class="ask__col">
-        <p class="mono-s ask__lbl">What many size tools ask your shopper</p>
+        <p class="mono-s ask__lbl">What many size tools ask</p>
         <ul class="strike" role="list">
           {
             asked.map((a) => (
@@ -38,7 +38,6 @@ const steps = [
             ))
           }
         </ul>
-        <p class="ask__aside">A lot to ask before “Add to cart”.</p>
       </div>
       <div class="ask__col ask__col--snug">
         <p class="mono-s ask__lbl">What Snug asks</p>
@@ -48,7 +47,7 @@ const steps = [
           <div class="token"><dt class="mono-s">Garment</dt><dd>T-shirt</dd></div>
           <div class="token"><dt class="mono-s">Size</dt><dd>M</dd></div>
         </dl>
-        <p class="ask__aside"><b>We compare tees, not bodies.</b> No tape measure, no body measurements: Snug starts from a tee they already own.</p>
+        <p class="ask__aside"><b>We compare tees, not bodies.</b> No measuring needed.</p>
       </div>
     </div>
   </div>
@@ -79,9 +78,7 @@ const steps = [
           <WidgetFrame step={1} />
           <WidgetFrame step={2} />
           <WidgetFrame step={3} />
-        </div>
-        <p class="mono-s walk__note">SAHAJ is a sample store. Merchants restyle the widget to match their theme.</p>
-      </div>
+        </div>      </div>
     </div>
   </div>
 </section>

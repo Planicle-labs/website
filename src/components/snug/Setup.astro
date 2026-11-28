@@ -2,15 +2,14 @@
 import { REFERENCE_BRANDS } from "../../data/snug";
 
 const setup = [
-  { t: "Pick reference brands", b: "Choose which brands your shoppers can compare against." },
-  { t: "Map your products", b: "Tell Snug each product’s garment, fit and gender." },
-  { t: "Add your size charts", b: "Chest in centimetres, typed in or from the CSV template." },
-  { t: "Switch the widget on", b: "Style the button and dialog to match your theme." },
+  { t: "Pick reference brands", b: "The ones your shoppers compare against." },
+  { t: "Map your products", b: "Garment, fit and gender." },
+  { t: "Add your size charts", b: "Type them in or use our CSV template." },
+  { t: "Switch the widget on", b: "Style it to match your theme." },
 ];
 const facts = [
   { k: "Made for", v: "Shopify. T-shirts. Polos." },
-  { k: "Widget script", v: "About 9.5 KB. The dialog loads on tap." },
-  { k: "Shopper data", v: "Brand, garment and size. Nothing about their body." },
+  { k: "Shopper data", v: "Brand, garment, size. No body measurements." },
   { k: "Analytics", v: "Requests, confidence, top brands and sizes." },
 ];
 ---
@@ -20,7 +19,7 @@ const facts = [
     <div class="setup__intro">
       <p class="eyebrow">For your team</p>
       <h2 id="setup-title" class="h2">Set up once, inside Shopify.</h2>
-      <p class="body-l">No code to write. For the Founding Five, we do the setup with you.</p>
+      <p class="body-l">No code. Founding Five? We do it with you.</p>
     </div>
     <ol class="setup__list" role="list">
       {
@@ -48,12 +47,12 @@ const facts = [
       }
     </dl>
     <div class="brands">
-      <p class="mono-s">Shoppers can compare against, today</p>
+      <p class="mono-s">Compare against, today</p>
       <ul role="list" class="brands__list">
         {REFERENCE_BRANDS.map((b) => <li>{b}</li>)}
         <li class="brands__more">+ the brands your shoppers wear</li>
       </ul>
-      <p class="note brands__legal">Brand names belong to their owners. Snug is not affiliated with them; figures come from their public size charts.</p>
+      <p class="note brands__legal">Not affiliated with these brands. Figures from their public size charts.</p>
     </div>
   </div>
 </section>

@@ -15,25 +15,22 @@ const bewakoofL = 106.7;
 
 <section class="problem" id="problem" aria-labelledby="problem-title">
   <div class="wrap">
-    <p class="eyebrow">Size fact</p>
-    <h2 id="problem-title" class="neq">
-      <span class="sr-only">M is not M.</span>
-      <span class="neq__glyphs" aria-hidden="true">
-        <span class="neq__m">M</span>
-        <span class="neq__sign">
-          <span class="neq__eq">=</span>
-          <svg class="neq__slash" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="62,0 82,0 38,100 18,100"></polygon></svg>
-        </span>
-        <span class="neq__m">M</span>
-      </span>
-    </h2>
     <div class="problem__grid">
       <div class="problem__copy">
+        <p class="eyebrow">Size fact</p>
+        <h2 id="problem-title" class="neq">
+          <span class="sr-only">M is not M.</span>
+          <span class="neq__glyphs" aria-hidden="true">
+            <span class="neq__m">M</span>
+            <span class="neq__sign">
+              <span class="neq__eq">=</span>
+              <svg class="neq__slash" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="62,0 82,0 38,100 18,100"></polygon></svg>
+            </span>
+            <span class="neq__m">M</span>
+          </span>
+        </h2>
         <p class="statement">Same label.<br /><span class="hl">Different tee.</span></p>
-        <p class="body-l">
-          Every brand cuts its medium differently. Your shopper knows the M they already own, not yours. So they guess, or they message you
-          “bro M or L??”, or they order and send it back.
-        </p>
+        <p class="body-l">Every brand cuts its M differently. So shoppers guess, DM you “bro M or L??”, or send it back.</p>
       </div>
       <figure class="bars" aria-labelledby="bars-cap">
         <ol class="bars__list" role="list">
@@ -42,7 +39,7 @@ const bewakoofL = 106.7;
               <li class:list={["bar", { "bar--hot": r.hot }]} style={`--w:${w(r.cm)};--extra:${r.hot ? ((r.cm - bewakoofL) / (r.cm - FROM)) * 100 : 0}`}>
                 <div class="bar__head">
                   <span class="bar__name">
-                    {r.brand} <span class="size-chip">{r.size}</span>
+                    {r.brand} <span class:list={["size-chip", { "chip-hot": r.hot }]}>{r.size}</span>
                   </span>
                   <span class="bar__val">
                     <b>
@@ -61,7 +58,7 @@ const bewakoofL = 106.7;
         </ol>
         <div class="bars__axis mono-s" aria-hidden="true"><span>{FROM} cm</span><span>{TO} cm</span></div>
         <figcaption id="bars-cap">
-          <p class="bars__punch">A Bear House <b>M</b> is wider than a Bewakoof <b>L</b>.</p>
+          <p class="bars__punch">A Bear House <b class="chip-hot">M</b> is wider than a Bewakoof <b>L</b>.</p>
           <p class="note">{DATA_SOURCE} The scale starts at {FROM} cm.</p>
         </figcaption>
       </figure>
