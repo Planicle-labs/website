@@ -9,7 +9,7 @@ const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 function scrollToHash(href: string) {
   const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
   const id = href.replace("#", "");
-  if (id === "" || id === "/") {
+  if (id === "") {
     window.scrollTo({ top: 0, behavior });
     return;
   }
