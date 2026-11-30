@@ -46,12 +46,12 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
 
   <div class="tx" data-translator data-payload={payload}>
     <div class="wrap tx__top">
-      <form class="tx__form" aria-describedby="tx-note">
+      <form aria-describedby="tx-note">
         <p class="tx__try mono-s" aria-hidden="true">Try it</p>
         <div class="tx__sentence">
           <fieldset class="seg-group">
             <legend class="tx__word">I wear size</legend>
-            <div class="seg" data-seg="size">
+            <div class="seg">
               {
                 ["S", "M", "L", "XL"].map((s) => (
                   <label class="seg__opt">
@@ -64,7 +64,7 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
           </fieldset>
           <fieldset class="seg-group">
             <legend class="tx__word">in tees from</legend>
-            <div class="seg seg--brand" data-seg="brand">
+            <div class="seg seg--brand">
               {
                 BRANDS.map((b) => (
                   <label class="seg__opt">
@@ -101,7 +101,7 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
         <span class="lane__name mono-s" data-ref-name>{brand.name}</span>
       </div>
 
-      <div class="tape" data-tape>
+      <div class="tape">
         <div class="tape__ticks tape__ticks--cm"></div>
         <div class="tape__ticks tape__ticks--in" style={`--off:${inchOffset}`}></div>
         <div class="tape__nums tape__nums--in">
@@ -135,7 +135,7 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
     </div>
 
     <div class="wrap tx__bottom">
-      <p class="tx__why" data-why>
+      <p class="tx__why">
         A size <b data-w-size>{ref.size}</b> from <b data-w-brand>{brand.name}</b> measures <b data-w-ref>{fmt(ref.chest)} cm</b> across the
         chest. SAHAJ’s <b data-w-match>{match.size}</b> is <b data-w-mchest>{match.chest.toFixed(1)} cm</b>, the closest match, <span
           data-w-delta>{fmt(match.delta)} cm</span

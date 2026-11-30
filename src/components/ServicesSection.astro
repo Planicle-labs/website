@@ -3,7 +3,6 @@ import CrosshairIcon from "./CrosshairIcon.astro";
 import ManifestoSection from "./ManifestoSection.astro";
 
 interface Service {
-  id: string;
   num: string;
   tag1: string;
   tag2: string;
@@ -15,7 +14,6 @@ interface Service {
 
 const SERVICES: Service[] = [
   {
-    id: "product-systems",
     num: "01",
     tag1: "SYS / 01",
     tag2: "PRODUCT LAYER",
@@ -25,7 +23,6 @@ const SERVICES: Service[] = [
     pills: ["NEXT.JS", "REACT", "TYPESCRIPT", "POSTGRESQL", "SUPABASE"],
   },
   {
-    id: "ai-workflows",
     num: "02",
     tag1: "SYS / 02",
     tag2: "AI LAYER",
@@ -35,7 +32,6 @@ const SERVICES: Service[] = [
     pills: ["OPENAI", "VECTOR SEARCH", "RAG PIPELINES", "AGENTIC WORKFLOWS", "LLMS"],
   },
   {
-    id: "growth-infrastructure",
     num: "03",
     tag1: "SYS / 03",
     tag2: "GROWTH LAYER",

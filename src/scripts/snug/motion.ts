@@ -1,7 +1,8 @@
 /**
  * Scroll choreography for /snug: Lenis smooth scrolling plus GSAP ScrollTrigger reveals.
  * Loaded after the page has loaded, and never when the visitor prefers reduced motion.
- * Every start state is set by CSS under `html.motion`, so nothing flashes before this runs.
+ * Start states that could flash are set by CSS under `html.motion`; the rest are set here,
+ * and only on blocks that are still below the fold.
  */
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -66,7 +67,6 @@ function smoothScroll() {
     };
     poll();
   });
-  return lenis;
 }
 
 /** Fade-and-rise for blocks below the fold, revealed once, in batches. */

@@ -9,11 +9,10 @@ import { DESCRIPTION, KEYWORDS, OG_IMAGE, SITE_NAME, SITE_URL, TITLE, jsonLd } f
 
 interface Props {
   title?: string;
-  description?: string;
   /** Pages such as 404 should not be indexed or canonicalised. */
   index?: boolean;
 }
-const { title = TITLE, description = DESCRIPTION, index = true } = Astro.props;
+const { title = TITLE, index = true } = Astro.props;
 // Fonts used above the fold on every viewport. Cormorant (manifesto, desktop only) loads on demand.
 const preloadFonts = [dmSerif, dmSerifItalic, jakarta, jetbrainsMono, antonio];
 const ogImage = `${SITE_URL}${OG_IMAGE.path}`;
@@ -26,14 +25,14 @@ const ogImage = `${SITE_URL}${OG_IMAGE.path}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {index && preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
-    <meta name="description" content={description} />
+    <meta name="description" content={DESCRIPTION} />
     {index ? (
       <Fragment>
         <meta name="keywords" content={KEYWORDS.join(",")} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={SITE_URL} />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:locale" content="en_IN" />
@@ -45,7 +44,7 @@ const ogImage = `${SITE_URL}${OG_IMAGE.path}`;
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
+        <meta name="twitter:description" content={DESCRIPTION} />
         <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={OG_IMAGE.alt} />
       </Fragment>
@@ -60,8 +59,10 @@ const ogImage = `${SITE_URL}${OG_IMAGE.path}`;
   <body class="min-h-full flex flex-col font-sans text-[#0C0C0E] bg-[#F4F3EF]">
     <slot />
     {index && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
-    <script>
-      import "../scripts/main";
-    </script>
+    {index && (
+      <script>
+        import "../scripts/main";
+      </script>
+    )}
   </body>
 </html>

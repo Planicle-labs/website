@@ -6,7 +6,7 @@
 import { SITE_URL } from "./site";
 import type { Chart } from "./snug_engine";
 
-export { translate, type Chart, type Match, type Size } from "./snug_engine";
+export { translate } from "./snug_engine";
 
 export const SNUG_URL = `${SITE_URL}/snug`;
 export const SNUG_TITLE = "Snug: size recommendations for Shopify t-shirt brands";

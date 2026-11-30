@@ -16,33 +16,23 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
   const cls = (active ? on : off).join(" ");
   return onOnly.length || offOnly.length ? { class: cls, "data-on": onOnly.join(" "), "data-off": offOnly.join(" ") } : { class: cls };
 };
-const css = (style: Record<string, string | number>) =>
-  Object.entries(style)
-    .map(([k, v]) => `${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}:${v}`)
-    .join(";");
 ---
 
     <section data-process
       id="process"
       class="relative w-full select-none"
-      style={css({ height: '350vh' })}
+      style="height:350vh"
     >
       {/* STICKY CONTAINER LOCKS IN VIEWPORT DURING SCROLL RANGE */}
       <div
         class="sticky top-0 w-full flex flex-col bg-[#F7F7F7]"
-        style={css({ height: '100dvh', overflow: 'clip' })}
+        style="height:100dvh;overflow:clip"
       >
 
         {/* Subtle hairline grid — matching Inspiration 2.webp: barely perceptible cross-hatch */}
         <div
           class="absolute inset-0 pointer-events-none"
-          style={css({
-            backgroundImage: `
-              linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)
-            `,
-            backgroundSize: '80px 80px'
-          })}
+          style="background-image:linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);background-size:80px 80px"
         />
 
         {/* Top border separator */}
@@ -113,21 +103,14 @@ const css = (style: Record<string, string | number>) =>
                 {/* Isometric Slant Projection — perspective() in transform chain ensures cross-browser parity */}
                 <div
                   class='w-full h-full relative transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.68)] sm:transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.8)] lg:transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.88)]'
-                  style={css({ transformStyle: 'preserve-3d' })}
+                  style="transform-style:preserve-3d"
                 >
                   {PHASES.map((_, idx) => {
                     const isActive = idx === 0;
                     const initialMotion = getLayerMotion(idx, 0);
                     return (
                       <div data-layer={idx}
-                        style={css({
-                          zIndex: isActive ? 10 : 5 - idx,
-                          transform: getLayerTransform(initialMotion),
-                          opacity: initialMotion.opacity,
-                          willChange: 'transform, opacity',
-                          transformStyle: 'preserve-3d',
-                          backfaceVisibility: 'hidden',
-                        })}
+                        style={`z-index:${isActive ? 10 : 5 - idx};transform:${getLayerTransform(initialMotion)};opacity:${initialMotion.opacity};will-change:transform, opacity;transform-style:preserve-3d;backface-visibility:hidden`}
                         {...dyn(isActive, (isActive: boolean) => `absolute inset-0 rounded-xl border flex flex-col justify-between ${
                           isActive
                             ? idx === 4

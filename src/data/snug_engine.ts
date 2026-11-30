@@ -1,13 +1,13 @@
 /** Size matching used by the /snug demo. No imports, so it can ship to the browser on its own. */
 
-export type Size = "S" | "M" | "L" | "XL" | "XXL";
+type Size = "S" | "M" | "L" | "XL" | "XXL";
 export interface Chart {
   id: string;
   name: string;
   sizes: { size: Size; chest: number }[];
 }
 
-export interface Match {
+interface Match {
   size: Size;
   chest: number;
   delta: number;
