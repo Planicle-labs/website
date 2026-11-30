@@ -4,13 +4,8 @@ import astro from "eslint-plugin-astro";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  { ignores: ["dist/", ".astro/", "node_modules/", "resources/"] },
+  { ignores: ["dist/", ".astro/", "resources/"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
-  {
-    languageOptions: {
-      globals: { window: "readonly", document: "readonly", console: "readonly" },
-    },
-  },
 );
