@@ -436,18 +436,6 @@ h3 {
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
   }
-  .ruler__read::before {
-    content: "";
-    position: absolute;
-    right: 100%;
-    top: 50%;
-    width: 0;
-    height: 0;
-    border: 6px solid transparent;
-    border-right-color: var(--ink);
-    transform: translateY(-50%);
-    display: none;
-  }
 }
 
 /* ---------- Header ---------- */
@@ -644,8 +632,6 @@ h3 {
   .tx__try {
     margin-bottom: 10px;
   }
-}
-@media (max-width: 559px) {
   .hero__ctas .btn {
     width: 100%;
   }
@@ -885,7 +871,6 @@ h3 {
 }
 .lane--ref .mk__in {
   bottom: 0;
-  flex-direction: column;
 }
 .lane--store .mk__in {
   top: 0;
@@ -926,9 +911,6 @@ h3 {
   font-size: 0.75rem;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-}
-.lane--ref .mk__in {
-  flex-direction: column;
 }
 .mk.is-on b {
   background: var(--ink);
@@ -1354,11 +1336,6 @@ h3 {
     linear-gradient(var(--ink), var(--ink)) left top / 100% 24px no-repeat;
   transform-origin: left;
 }
-.bar--hot .bar__fill {
-  background:
-    repeating-linear-gradient(to right, var(--ink) 0 3px, transparent 3px 12px) left bottom / 100% 18px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) left top / 100% 24px no-repeat;
-}
 .bar__extra {
   position: absolute;
   right: 0;
@@ -1623,8 +1600,6 @@ h3 {
 }
 .tokens {
   display: grid;
-}
-.tokens {
   border-top: 2px solid var(--ink);
 }
 .token {
@@ -1635,15 +1610,13 @@ h3 {
   padding: 16px 0;
   border-bottom: 1px dashed rgb(17 17 17 / 0.35);
 }
-.token dd {
-  background: var(--y);
-  padding: 0 8px;
-  border-radius: 6px;
-}
 .token dt {
   font-weight: 700;
 }
 .token dd {
+  background: var(--y);
+  padding: 0 8px;
+  border-radius: 6px;
   font-size: clamp(1.25rem, 2vw, 1.625rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1738,7 +1711,6 @@ h3 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    transition: opacity 0.5s var(--ease);
   }
   .step__frame {
     display: none;
@@ -1772,11 +1744,7 @@ h3 {
   }
   .walk__frames > .pdp {
     grid-area: 1 / 1;
-    transition:
-      opacity 0.6s var(--ease),
-      transform 0.7s var(--ease);
-  }
-  .walk__frames > .pdp {
+    transition: opacity 0.6s var(--ease);
     opacity: 0;
   }
   .walk__frames[data-walk="1"] > .pdp:nth-child(1),
@@ -1818,11 +1786,6 @@ h3 {
 /* Pinned to their cells, so the dialog placed over row 1 never pushes them down a row. */
 .pdp__img {
   grid-area: 1 / 1;
-}
-.pdp__info {
-  grid-area: 1 / 2;
-}
-.pdp__img {
   position: relative;
   display: grid;
   place-items: center;
@@ -1844,6 +1807,7 @@ h3 {
   padding: 3px 8px;
 }
 .pdp__info {
+  grid-area: 1 / 2;
   display: grid;
   align-content: start;
   gap: 6px;
@@ -1913,6 +1877,7 @@ h3 {
    to the frame's edges. A dialog taller than the page makes the frame grow, instead of being
    clipped by it (its height depends on the shopper's system font). */
 .dlg {
+  --r: 18px;
   position: relative;
   grid-column: 1 / -1;
   grid-row: 1;
@@ -1937,9 +1902,6 @@ h3 {
 .dlg__result,
 .dlg__why {
   background: var(--white);
-}
-.dlg {
-  --r: 18px;
 }
 .dlg > :first-child {
   border-radius: var(--r) var(--r) 0 0;
@@ -2340,11 +2302,8 @@ h3 {
 .brands__list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
-.brands__list {
   gap: 4px 0;
+  margin-top: 16px;
 }
 .brands__list li {
   font-weight: 700;

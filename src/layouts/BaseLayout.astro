@@ -56,7 +56,7 @@ const ogImage = `${SITE_URL}${OG_IMAGE.path}`;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
   </head>
-  <body class="min-h-full flex flex-col font-sans text-[#0C0C0E] bg-[#F4F3EF]">
+  <body class="min-h-full flex flex-col font-sans">
     <slot />
     {index && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
     {index && (
