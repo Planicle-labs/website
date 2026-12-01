@@ -1,4 +1,3 @@
-import { openBooking } from "./booking";
 import { initClocks } from "./clock";
 import { bindGestureScale, prefersReducedMotion } from "./motion";
 
@@ -6,11 +5,11 @@ const COMPACT_RANGE = 250;
 const EXPAND_ZONE = 600;
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
-/** Smooth-scroll to an in-page anchor, or open booking for #connect. */
-export function scrollToHash(href: string) {
+/** Smooth-scroll to an in-page anchor. */
+function scrollToHash(href: string) {
   const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
   const id = href.replace("#", "");
-  if (id === "" || id === "/") {
+  if (id === "") {
     window.scrollTo({ top: 0, behavior });
     return;
   }
@@ -137,10 +136,9 @@ export function initNavbar() {
     window.addEventListener("click", (e) => {
       const a = (e.target as Element | null)?.closest?.("a");
       const href = a?.getAttribute("href");
-      if (!a || !href?.startsWith("#") || a.hasAttribute("data-nav-link") || a.closest("header")) return;
+      if (!a || !href?.startsWith("#") || a.hasAttribute("data-nav-link")) return;
       e.preventDefault();
-      if (href === "#connect") openBooking();
-      else scrollToHash(href);
+      scrollToHash(href);
     });
   }
 }

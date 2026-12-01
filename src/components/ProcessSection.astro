@@ -16,42 +16,32 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
   const cls = (active ? on : off).join(" ");
   return onOnly.length || offOnly.length ? { class: cls, "data-on": onOnly.join(" "), "data-off": offOnly.join(" ") } : { class: cls };
 };
-const css = (style: Record<string, string | number>) =>
-  Object.entries(style)
-    .map(([k, v]) => `${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}:${v}`)
-    .join(";");
 ---
 
     <section data-process
       id="process"
       class="relative w-full select-none"
-      style={css({ height: '350vh' })}
+      style="height:350vh"
     >
       {/* STICKY CONTAINER LOCKS IN VIEWPORT DURING SCROLL RANGE */}
       <div
         class="sticky top-0 w-full flex flex-col bg-[#F7F7F7]"
-        style={css({ height: '100dvh', overflow: 'clip' })}
+        style="height:100dvh;overflow:clip"
       >
 
-        {/* Subtle hairline grid — matching Inspiration 2.webp: barely perceptible cross-hatch */}
+        {/* Subtle hairline grid: barely perceptible cross-hatch */}
         <div
           class="absolute inset-0 pointer-events-none"
-          style={css({
-            backgroundImage: `
-              linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)
-            `,
-            backgroundSize: '80px 80px'
-          })}
+          style="background-image:linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);background-size:80px 80px"
         />
 
         {/* Top border separator */}
         <div class="absolute top-0 left-0 right-0 h-px bg-[#E4E3DD]" />
 
-        <div class="w-full max-w-7xl mx-auto px-fluid-x flex flex-col gap-y-fluid-gap-md justify-start lg:justify-between h-full pt-28 pb-3 sm:pt-16 sm:pb-6 lg:pt-16 lg:pb-6 z-10 relative">
+        <div class="w-full max-w-7xl mx-auto px-fluid-x flex flex-col gap-y-fluid-gap-md justify-start lg:justify-between h-full pt-28 pb-3 sm:pt-16 sm:pb-6 z-10 relative">
 
           {/* ═══════════════════════════════════════════════════════ */}
-          {/* HEADER BLOCK — Matches Inspiration 2.webp exactly     */}
+          {/* HEADER BLOCK                                           */}
           {/* Centered: TRUST THE PROCESS pill → Think big, make it */}
           {/* real headline → body copy underneath                   */}
           {/* ═══════════════════════════════════════════════════════ */}
@@ -63,20 +53,20 @@ const css = (style: Record<string, string | number>) =>
               <span class="italic font-light text-[#EF4A2A]">make it real</span>
             </h2>
 
-            {/* Body copy — exact match from Inspiration 2.webp */}
+            {/* Body copy */}
             <p class="font-sans text-[13px] sm:text-[16px] text-[#5C5B56] leading-[1.65] mt-3 sm:mt-5 max-w-xl">
               Got a vision? Let&apos;s bring it to life together. We don&apos;t just meet goals, we deliver exactly what you need to stand out and lead.
             </p>
           </div>
 
           {/* ═══════════════════════════════════════════════════════ */}
-          {/* DESKTOP THREE-COLUMN INTERACTIVE INTERFACE (lg:flex)   */}
+          {/* DESKTOP THREE-COLUMN INTERACTIVE INTERFACE (lg and up) */}
           {/* ═══════════════════════════════════════════════════════ */}
-          <div class="hidden lg:grid lg:grid-cols-[130px_1fr_320px] gap-20 items-center justify-center w-full mt-10 mb-6 pb-0 my-auto overflow-visible flex-1">
+          <div class="hidden lg:grid lg:grid-cols-[130px_1fr_320px] gap-20 items-center justify-center w-full mt-10 mb-6 overflow-visible flex-1">
 
             {/* ─── COLUMN 1: PHASE LABELS (Desktop) ─── */}
             <div
-              class="hidden lg:flex flex-col gap-2.5 justify-center items-start h-full"
+              class="flex flex-col gap-2.5 justify-center items-start h-full"
               role="tablist"
               aria-label="Project phases"
             >
@@ -96,7 +86,7 @@ const css = (style: Record<string, string | number>) =>
                       }`)}
                   >
                     {/* Connector line from active label to card stack */}
-                    <div {...dyn(isActive, (isActive: boolean) => `absolute left-full top-1/2 -translate-y-1/2 w-15 lg:w-20 h-px bg-[#E4E3DD]${isActive ? '' : ' hidden'}`)}>
+                    <div {...dyn(isActive, (isActive: boolean) => `absolute left-full top-1/2 -translate-y-1/2 w-20 h-px bg-[#E4E3DD]${isActive ? '' : ' hidden'}`)}>
                         <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#EF4A2A]" />
                       </div>
                     {phase.label}
@@ -106,28 +96,21 @@ const css = (style: Record<string, string | number>) =>
             </div>
 
             {/* ─── COLUMN 2: 3D ISOMETRIC CARD STACK (Center) ─── */}
-            <div class="flex items-center justify-center py-1 lg:py-4 relative w-full h-45 sm:h-60 lg:h-full max-w-70 sm:max-w-90 lg:max-w-105 lg:-translate-x-8 lg:-translate-y-4 mx-auto overflow-visible shrink-0 max-sm:max-w-[85vw]">
+            <div class="flex items-center justify-center py-4 relative w-full h-full max-w-105 -translate-x-8 -translate-y-4 mx-auto overflow-visible shrink-0">
               <div
                 class="w-full aspect-4/3 relative overflow-visible"
               >
                 {/* Isometric Slant Projection — perspective() in transform chain ensures cross-browser parity */}
                 <div
-                  class='w-full h-full relative transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.68)] sm:transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.8)] lg:transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.88)]'
-                  style={css({ transformStyle: 'preserve-3d' })}
+                  class='w-full h-full relative transform-[perspective(1200px)_rotateX(55deg)_rotateZ(-35deg)_skewX(-4deg)_scale(0.88)]'
+                  style="transform-style:preserve-3d"
                 >
                   {PHASES.map((_, idx) => {
                     const isActive = idx === 0;
                     const initialMotion = getLayerMotion(idx, 0);
                     return (
                       <div data-layer={idx}
-                        style={css({
-                          zIndex: isActive ? 10 : 5 - idx,
-                          transform: getLayerTransform(initialMotion),
-                          opacity: initialMotion.opacity,
-                          willChange: 'transform, opacity',
-                          transformStyle: 'preserve-3d',
-                          backfaceVisibility: 'hidden',
-                        })}
+                        style={`z-index:${isActive ? 10 : 5 - idx};transform:${getLayerTransform(initialMotion)};opacity:${initialMotion.opacity};will-change:transform, opacity;transform-style:preserve-3d;backface-visibility:hidden`}
                         {...dyn(isActive, (isActive: boolean) => `absolute inset-0 rounded-xl border flex flex-col justify-between ${
                           isActive
                             ? idx === 4
@@ -373,7 +356,7 @@ const css = (style: Record<string, string | number>) =>
                               {/* Left Column (UI controls) */}
                               <div class="flex flex-col gap-2 w-[48%] shrink-0 h-full justify-center">
                                 {/* $179.99 tag */}
-                                <span {...dyn(isActive, (isActive: boolean) => `font-sans text-[18px] sm:text-[20px] font-medium tracking-tight leading-none ${isActive ? 'text-[#EF4A2A]' : 'text-[#797872]'}`)}>
+                                <span {...dyn(isActive, (isActive: boolean) => `font-sans text-[20px] font-medium tracking-tight leading-none ${isActive ? 'text-[#EF4A2A]' : 'text-[#797872]'}`)}>
                                   $179.99
                                 </span>
 
@@ -442,23 +425,23 @@ const css = (style: Record<string, string | number>) =>
               role="tabpanel"
               aria-live="polite"
               aria-atomic="true"
-              class="flex flex-col justify-center w-full mx-auto px-2 lg:px-0 shrink-0 text-center lg:text-left"
+              class="flex flex-col justify-center w-full mx-auto px-0 shrink-0 text-left"
             >
               <div data-phase-text class="flex flex-col">
-                <span class="font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.16em] text-[#EF4A2A] uppercase select-none" data-phase-field="overline">
+                <span class="font-mono text-[10px] font-bold tracking-[0.16em] text-[#EF4A2A] uppercase select-none" data-phase-field="overline">
                   {PHASES[0].overline}
                 </span>
 
-                <h3 class="font-serif text-[clamp(1.3rem,2.8vw,2.1rem)] font-light italic text-[#0C0C0E] mt-2 sm:mt-3 leading-tight" data-phase-field="title">
+                <h3 class="font-serif text-[clamp(1.3rem,2.8vw,2.1rem)] font-light italic text-[#0C0C0E] mt-3 leading-tight" data-phase-field="title">
                   {PHASES[0].title}
                 </h3>
 
-                <p class="font-sans text-[13px] sm:text-[14px] text-[#5C5B56] leading-[1.65] mt-2 sm:mt-3" data-phase-field="copy">
+                <p class="font-sans text-[14px] text-[#5C5B56] leading-[1.65] mt-3" data-phase-field="copy">
                   {PHASES[0].copy}
                 </p>
 
                 {/* Dynamic arrow link */}
-                <div class="mt-3.5 sm:mt-6 flex items-center justify-center lg:justify-start">
+                <div class="mt-6 flex items-center justify-start">
                   <button
                     type="button"
                     data-booking
@@ -509,7 +492,7 @@ const css = (style: Record<string, string | number>) =>
             </div>
 
             {/* 2D Flat Layered Card Deck for Mobile */}
-            <div class="w-full max-w-62.5 xs:max-w-[270px] aspect-[1.38] relative mx-auto shrink-0 my-4 overflow-visible">
+            <div class="w-full max-w-62.5 aspect-[1.38] relative mx-auto shrink-0 my-4 overflow-visible">
               {/* Decorative Background Card for layered stack effect */}
               <div class="absolute inset-0 rounded-xl border border-[#E4E3DD] bg-[#FAF9F5]/80 translate-x-2 translate-y-2 opacity-60 -z-10" />
               
@@ -821,11 +804,11 @@ const css = (style: Record<string, string | number>) =>
                 {PHASES[0].overline}
               </span>
 
-              <h3 class="font-serif text-[21px] xs:text-[23px] font-light italic text-[#0C0C0E] mt-5 leading-tight" data-phase-field="title">
+              <h3 class="font-serif text-[21px] font-light italic text-[#0C0C0E] mt-5 leading-tight" data-phase-field="title">
                 {PHASES[0].title}
               </h3>
 
-              <p class="font-sans text-[13px] xs:text-[14px] sm:text-[14.5px] text-[#797872] leading-[1.6] mt-1.5 max-w-[42ch]" data-phase-field="copy">
+              <p class="font-sans text-[13px] sm:text-[14.5px] text-[#797872] leading-[1.6] mt-1.5 max-w-[42ch]" data-phase-field="copy">
                 {PHASES[0].copy}
               </p>
 

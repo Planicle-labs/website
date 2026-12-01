@@ -100,7 +100,7 @@ function springEasing(delta: number) {
   const wd = w0 * Math.sqrt(1 - zeta * zeta);
   const progress = (t: number) =>
     1 - Math.exp(-zeta * w0 * t) * ((zeta * w0 / wd) * Math.sin(wd * t) + Math.cos(wd * t));
-  const threshold = Math.abs(delta) > 0 ? REST_DELTA / Math.abs(delta) : 1;
+  const threshold = REST_DELTA / Math.abs(delta);
   let end = 10;
   while (end < 2000 && Math.abs(1 - progress(end)) > threshold) end += 10;
   // framer checks once per frame; refine to the millisecond for a smooth curve.
@@ -122,7 +122,6 @@ export function bindGestureScale(el: HTMLElement, tap: number, hover?: number) {
   const go = (to: number) => {
     const from = current();
     anim?.cancel();
-    el.style.scale = String(from);
     if (from === to) {
       el.style.scale = to === 1 ? "" : String(to);
       return;

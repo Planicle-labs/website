@@ -1,8 +1,6 @@
 /**
  * Hero background shader, rendered with the `shaders` core (three.js WebGPU,
- * WebGL fallback) and no UI framework. It makes the same calls, in the same
- * order, as the library's React <Shader> component did, so the output matches
- * the previous site. Telemetry to shaders.com is not started.
+ * WebGL fallback) and no UI framework. Telemetry to shaders.com is not started.
  *
  * Node ids must not contain "__": the library joins `${prop}_${id}` into GLSL
  * identifiers, where a double underscore is reserved.
@@ -49,50 +47,32 @@ const LAYERS: Layer[] = [
   { instanceId: "filmgrain", def: FilmGrain, props: { strength: 0.06 } },
 ];
 
-const DEFAULT_TRANSFORM = { offsetX: 0, offsetY: 0, rotation: 0, scale: 1, anchorX: 0.5, anchorY: 0.5, edges: "transparent" as const };
-
-function effectiveProps(def: Definition, props: Record<string, any>) {
-  const result: Record<string, any> = { blendMode: "normal", visible: true };
+/** The layer's props with the component's defaults filled in. */
+function withDefaults(def: Definition, props: Record<string, any>) {
+  const result: Record<string, any> = {};
   for (const [key, config] of Object.entries((def.props ?? {}) as Record<string, any>)) {
     if (config && typeof config === "object" && "default" in config) result[key] = config.default;
   }
-  for (const [key, value] of Object.entries(props)) if (value !== undefined) result[key] = value;
-  return result;
+  return { ...result, ...props };
 }
 
-// The React component registers first without a render order, then sets it.
-function metadata(props: Record<string, any>, renderOrder: number | undefined): Metadata {
+function metadata(props: Record<string, any>, renderOrder: number): Metadata {
   return {
-    blendMode: props.blendMode || "normal",
-    opacity: props.opacity,
-    visible: props.visible === false ? false : true,
+    blendMode: "normal",
+    visible: props.visible !== false,
     id: props.id,
-    mask: props.maskSource ? { source: props.maskSource, type: props.maskType || "alpha" } : undefined,
-    maps: undefined,
+    mask: props.maskSource ? { source: props.maskSource, type: "alpha" } : undefined,
     renderOrder,
-    transform: DEFAULT_TRANSFORM,
   } as Metadata;
 }
 
 export function mountHeroShader(container: HTMLElement, canvas: HTMLCanvasElement) {
   const renderer = shaderRenderer();
 
-  // Layer registration (child components registered before the root initialised).
-  LAYERS.forEach(({ instanceId, def, props }, index) => {
-    const values = effectiveProps(def, props);
-    const uniforms = createUniformsMap(def, values, instanceId);
-    try {
-      renderer.registerNode(instanceId, def.fragmentNode, ROOT_ID, metadata(props, undefined), uniforms, def, undefined);
-      renderer.updateNodeMetadata(instanceId, { renderOrder: index });
-      for (const [name, data] of Object.entries(uniforms as Record<string, any>)) {
-        if (data && typeof data === "object" && data.uniform?.value !== undefined && name in values) {
-          renderer.updateUniformValue(instanceId, name, values[name]);
-        }
-      }
-      renderer.updateNodeMetadata(instanceId, metadata(props, index));
-    } catch (err) {
-      console.error("[HeroShader] layer setup failed:", err);
-    }
+  // The renderer is not ready yet, so it queues these layers and adds them during initialize().
+  LAYERS.forEach(({ instanceId, def, props }, renderOrder) => {
+    const uniforms = createUniformsMap(def, withDefaults(def, props), instanceId);
+    renderer.registerNode(instanceId, def.fragmentNode, ROOT_ID, metadata(props, renderOrder), uniforms, def);
   });
 
   let initialized = false;

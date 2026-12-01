@@ -15,7 +15,7 @@ const EMBED_SRC = "https://app.cal.com/embed/embed.js";
 const CAL_LINK = "planicle-labs/30min";
 
 /** How the modal looks and what note it carries. The defaults are the homepage's. */
-export interface BookingConfig {
+interface BookingConfig {
   theme: "dark" | "light";
   brand: string;
   brandEmphasis: string;
@@ -66,7 +66,7 @@ function ensureCal(): CalFn {
       }
       p(self as unknown as { q: unknown[] }, ar);
     } as CalFn;
-    C.Cal = C.Cal || cal;
+    C.Cal = cal;
   })(window, EMBED_SRC, "init");
   /* eslint-enable prefer-rest-params */
 
@@ -87,7 +87,7 @@ function ensureCal(): CalFn {
   return Cal;
 }
 
-export function openBooking() {
+function openBooking() {
   try {
     ensureCal()("modal", {
       calLink: CAL_LINK,

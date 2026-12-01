@@ -8,9 +8,9 @@ import ServicesSection from "../components/ServicesSection.astro";
 ---
 
 <BaseLayout>
-  <main class="w-full flex-col min-h-screen relative overflow-x-clip selection:bg-[#EF4A2A] selection:text-white">
+  <main class="w-full min-h-screen relative overflow-x-clip selection:bg-[#EF4A2A] selection:text-white">
     {/* SECTION 1: HERO (Full viewport height) */}
-    <section class="relative w-full min-h-screen h-screen flex flex-col justify-between bg-n-100 overflow-hidden">
+    <section class="relative w-full h-screen flex flex-col justify-between bg-n-100 overflow-hidden">
       {/* Animated Shader Overlay */}
       <HeroShader />
 
@@ -41,7 +41,7 @@ import ServicesSection from "../components/ServicesSection.astro";
                 <span class="h-4.5 flex items-center">BOOK A CALL</span>
               </span>
             </span>
-            <span class="w-9 h-9 sm:w-9 sm:h-9 bg-white text-brand-orange rounded-full flex items-center justify-center text-[13px] sm:text-[12px] font-bold transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45">»</span>
+            <span class="w-9 h-9 bg-white text-brand-orange rounded-full flex items-center justify-center text-[13px] sm:text-[12px] font-bold transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45">»</span>
           </button>
 
           {/* Secondary CTA (OUR SERVICES) */}
@@ -55,7 +55,7 @@ import ServicesSection from "../components/ServicesSection.astro";
                 <span class="h-4.5 flex items-center">OUR SERVICES</span>
               </span>
             </span>
-            <span class="w-9 h-9 sm:w-9 sm:h-9 bg-n-700 text-white rounded-full flex items-center justify-center text-[13px] sm:text-[12px] font-bold transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45">›</span>
+            <span class="w-9 h-9 bg-n-700 text-white rounded-full flex items-center justify-center text-[13px] sm:text-[12px] font-bold transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45">›</span>
           </a>
         </div>
       </div>
