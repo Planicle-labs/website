@@ -5,7 +5,7 @@ Marketing site for Planicle Labs, built with [Astro](https://astro.build) as a f
 ## Stack
 
 - Astro 7, static output: the homepage, the Snug product page at `/snug`, 404, sitemap and robots.
-- Tailwind CSS 4 through `@tailwindcss/vite` on the homepage and 404. CSS ships as hashed files, not inlined.
+- Tailwind CSS 4 through `@tailwindcss/vite` on the homepage and 404. CSS ships as hashed files, not inlined; only the 404 page carries a small style block in its HTML.
 - No UI framework on the client. Interactions are small TypeScript modules in `src/scripts/`, with one entry script per page. The 404 page loads none.
 - Hero background: the `shaders` library (three.js WebGPU with a WebGL fallback), loaded as a separate chunk after the page has loaded.
 - Self-hosted fonts (latin subset) with metric-matched fallbacks. The homepage preloads its above-the-fold fonts; `/snug` preloads its two main ones.
