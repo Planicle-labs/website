@@ -13,6 +13,8 @@ export function initProcess() {
   const fields = [...section.querySelectorAll<HTMLElement>("[data-phase-field]")];
   const counter = section.querySelector<HTMLElement>("[data-phase-counter]");
   const tabs = [...section.querySelectorAll<HTMLElement>("[data-tab]")];
+  const connectors = [...section.querySelectorAll<HTMLElement>("[data-connector]")];
+  const corners = layers.map((layer) => [...layer.querySelectorAll<HTMLElement>("[data-corner]")]);
 
   // Every element whose classes depend on the active phase, with its phase index.
   const scoped = [...section.querySelectorAll<HTMLElement>("[data-on]")].map((el) => {
@@ -27,11 +29,29 @@ export function initProcess() {
   const layerTweens: (Tween | null)[] = PHASES.map(() => null);
   let textTween: Tween | null = null;
 
+  // Run the active tab's connector line from the pill to the edge of the projected card.
+  const placeConnector = () => {
+    const line = connectors[activeIdx];
+    const pts = corners[activeIdx]?.map((c) => c.getBoundingClientRect());
+    if (!line || !pts || pts.length !== 4 || !line.offsetParent) return;
+    const pill = line.parentElement!.getBoundingClientRect();
+    const y = pill.top + pill.height / 2;
+    let x = Infinity;
+    pts.forEach((a, k) => {
+      const b = pts[(k + 1) % 4]!;
+      if (a.top !== b.top && (a.top - y) * (b.top - y) <= 0) x = Math.min(x, a.left + ((y - a.top) / (b.top - a.top)) * (b.left - a.left));
+    });
+    if (!Number.isFinite(x)) x = Math.min(...pts.map((p) => p.left));
+    // The 6px dot ends 3px past the edge, so it sits centred on the card's outline.
+    line.style.width = `${Math.max(0, x - line.getBoundingClientRect().left + 3)}px`;
+  };
+
   const applyLayer = (i: number) => {
     const el = layers[i];
     if (!el) return;
     el.style.transform = getLayerTransform(motions[i]!);
     el.style.opacity = String(motions[i]!.opacity);
+    if (i === activeIdx) placeConnector();
   };
 
   const animateLayers = (idx: number) => {
@@ -81,6 +101,7 @@ export function initProcess() {
     }
     // Three text nodes, as the React build rendered them (keeps glyph shaping identical).
     counter?.replaceChildren("PHASE 0", String(idx + 1), " / 05");
+    placeConnector();
   };
 
   const setActive = (idx: number) => {
@@ -119,6 +140,7 @@ export function initProcess() {
   render(activeIdx);
   tabs.forEach((tab) => tab.addEventListener("click", () => scrollToPhase(Number(tab.dataset.tab))));
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", placeConnector, { passive: true });
   onScroll();
   // First paint runs the phase-change animation once, as the React effect did on mount.
   animateLayers(activeIdx);

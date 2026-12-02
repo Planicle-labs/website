@@ -38,23 +38,23 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
         {/* Top border separator */}
         <div class="absolute top-0 left-0 right-0 h-px bg-[#E4E3DD]" />
 
-        <div class="w-full max-w-7xl mx-auto px-fluid-x flex flex-col gap-y-fluid-gap-md justify-start lg:justify-between h-full pt-28 pb-3 sm:pt-16 sm:pb-6 z-10 relative">
+        <div data-frame class="w-full max-w-7xl mx-auto px-fluid-x flex flex-col gap-y-fluid-gap-md justify-start h-full pt-28 pb-3 sm:pt-24 sm:pb-6 lg:pt-[clamp(5.5rem,12dvh,7.5rem)] z-10 relative">
 
           {/* ═══════════════════════════════════════════════════════ */}
           {/* HEADER BLOCK                                           */}
           {/* Centered: TRUST THE PROCESS pill → Think big, make it */}
           {/* real headline → body copy underneath                   */}
           {/* ═══════════════════════════════════════════════════════ */}
-          <div class="flex flex-col items-center text-center max-w-3xl mx-auto shrink-0">
+          <div class="flex flex-col items-center text-center max-w-3xl mx-auto shrink-0 lg:mt-auto">
             {/* Main headline — serif, two lines, sentence case */}
-            <h2 class="font-serif text-[clamp(1.75rem,5vw,3.25rem)] font-normal leading-[1.05] tracking-tight text-[#0C0C0E]">
-              Think big,
-              <br />
+            <h2 class="font-serif text-[clamp(1.75rem,min(5vw,7dvh),3.25rem)] font-normal leading-[1.05] tracking-tight text-[#0C0C0E]">
+              Think big,{" "}
+              <br data-break />
               <span class="italic font-light text-[#EF4A2A]">make it real</span>
             </h2>
 
             {/* Body copy */}
-            <p class="font-sans text-[13px] sm:text-[16px] text-[#5C5B56] leading-[1.65] mt-3 sm:mt-5 max-w-xl">
+            <p data-intro class="font-sans text-[13px] sm:text-[16px] text-[#5C5B56] leading-[1.65] mt-3 sm:mt-5 max-w-xl">
               Got a vision? Let&apos;s bring it to life together. We don&apos;t just meet goals, we deliver exactly what you need to stand out and lead.
             </p>
           </div>
@@ -62,11 +62,11 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
           {/* ═══════════════════════════════════════════════════════ */}
           {/* DESKTOP THREE-COLUMN INTERACTIVE INTERFACE (lg and up) */}
           {/* ═══════════════════════════════════════════════════════ */}
-          <div class="hidden lg:grid lg:grid-cols-[130px_1fr_320px] gap-20 items-center justify-center w-full mt-10 mb-6 overflow-visible flex-1">
+          <div class="hidden lg:grid lg:grid-cols-[130px_1fr_320px] gap-x-20 items-center w-full flex-1 min-h-0 lg:max-h-128">
 
             {/* ─── COLUMN 1: PHASE LABELS (Desktop) ─── */}
             <div
-              class="flex flex-col gap-2.5 justify-center items-start h-full"
+              class="relative z-20 flex flex-col gap-2.5 justify-center items-start h-full"
               role="tablist"
               aria-label="Project phases"
             >
@@ -81,12 +81,12 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
                     aria-label={`Phase ${idx + 1}: ${phase.label}`}
                     data-tab={idx}
                     {...dyn(isActive, (isActive: boolean) => `relative inline-flex items-center justify-center w-27.5 py-2 rounded-full border transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] font-mono text-[10px] font-bold tracking-[0.16em] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#EF4A2A] focus-visible:ring-offset-2 ${isActive
-                      ? 'bg-[#161618] border-[#161618] text-white shadow-sm translate-x-1'
+                      ? 'bg-[#161618] border-[#161618] text-white shadow-sm'
                       : 'bg-transparent border-[#E4E3DD] text-[#6B6A65] hover:border-[#161618] hover:text-[#161618]'
                       }`)}
                   >
                     {/* Connector line from active label to card stack */}
-                    <div {...dyn(isActive, (isActive: boolean) => `absolute left-full top-1/2 -translate-y-1/2 w-20 h-px bg-[#E4E3DD]${isActive ? '' : ' hidden'}`)}>
+                    <div data-connector {...dyn(isActive, (isActive: boolean) => `absolute left-full top-1/2 -translate-y-1/2 w-20 h-px bg-[#E4E3DD] pointer-events-none${isActive ? '' : ' hidden'}`)}>
                         <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#EF4A2A]" />
                       </div>
                     {phase.label}
@@ -96,9 +96,14 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
             </div>
 
             {/* ─── COLUMN 2: 3D ISOMETRIC CARD STACK (Center) ─── */}
-            <div class="flex items-center justify-center py-4 relative w-full h-full max-w-105 -translate-x-8 -translate-y-4 mx-auto overflow-visible shrink-0">
+            {/* The stack keeps its 420px design size and scales down uniformly when its column
+                is smaller (tan(atan2()) turns the ratio of two lengths into a number). Across
+                all phases the projected stack spans about 475x417px, hence 500x450 with room
+                to spare. The translate centres it, as the projection sits off the layout box. */}
+            <div class="relative w-full h-full flex items-center justify-center [container-type:size]">
               <div
-                class="w-full aspect-4/3 relative overflow-visible"
+                class="relative aspect-4/3 w-105 shrink-0"
+                style="transform:scale(min(1,tan(atan2(100cqw,500px)),tan(atan2(100cqh,450px)))) translate(-1%,-3.8%)"
               >
                 {/* Isometric Slant Projection — perspective() in transform chain ensures cross-browser parity */}
                 <div
@@ -121,6 +126,10 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
                               : 'border-[#E4E3DD] bg-white'
                         }`)}
                       >
+                        <span data-corner class="absolute top-0 left-0" />
+                        <span data-corner class="absolute top-0 right-0" />
+                        <span data-corner class="absolute bottom-0 right-0" />
+                        <span data-corner class="absolute bottom-0 left-0" />
                         <div
                           {...dyn(isActive, (isActive: boolean) => `absolute inset-0 rounded-xl pointer-events-none transition-shadow duration-300 ${
                             isActive
@@ -397,12 +406,6 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
                                 }`)} />
                               </div>
 
-                              {/* Pointing/annotation line matching the diagram (exactly like the image!) */}
-                              <div {...dyn(isActive, (isActive: boolean) => `absolute -left-5.5 top-12 pointer-events-none z-30 ${isActive ? 'flex' : 'hidden'} items-center`)}><svg width="45" height="15" viewBox="0 0 45 15" fill="none" aria-hidden="true">
-                                    <path d="M1 7.5H35" stroke="#161618" stroke-width="1" />
-                                    <circle cx="35" cy="7.5" r="1.5" fill="#161618" />
-                                  </svg>
-                                </div>
                             </div>
 
                             {/* Footer */}
@@ -461,10 +464,11 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
           {/* ═══════════════════════════════════════════════════════ */}
           {/* MOBILE / TABLET INTERFACE (lg:hidden)                 */}
           {/* ═══════════════════════════════════════════════════════ */}
-          <div class="flex lg:hidden flex-col flex-none items-center justify-start w-full pt-3 pb-2 gap-y-4 overflow-visible">
+          <div data-stack class="flex lg:hidden flex-col flex-none items-center justify-start w-full pt-3 pb-2 gap-y-4 overflow-visible">
 
             {/* Mobile horizontal phase progress indicators */}
             <div
+              data-stack-tabs
               class="flex justify-center items-center gap-1.5 flex-wrap shrink-0"
               role="tablist"
               aria-label="Project phases"
@@ -492,7 +496,8 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
             </div>
 
             {/* 2D Flat Layered Card Deck for Mobile */}
-            <div class="w-full max-w-62.5 aspect-[1.38] relative mx-auto shrink-0 my-4 overflow-visible">
+            <div data-deck>
+              <div class="relative">
               {/* Decorative Background Card for layered stack effect */}
               <div class="absolute inset-0 rounded-xl border border-[#E4E3DD] bg-[#FAF9F5]/80 translate-x-2 translate-y-2 opacity-60 -z-10" />
               
@@ -790,11 +795,13 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
                   </div>
                 );
               })}
+              </div>
             </div>
 
             {/* Mobile Text Descriptions */}
             <div
               id="process-phase-content-mobile"
+              data-stack-text
               role="tabpanel"
               aria-live="polite"
               aria-atomic="true"
@@ -830,7 +837,7 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
           </div>
 
           {/* SCROLL PROGRESS FOOTER */}
-          <div class="flex justify-between items-center border-t border-[#E4E3DD] pt-fluid-gap-sm mt-auto sm:mt-fluid-gap-md lg:mt-fluid-gap-lg shrink-0 text-[10px] font-mono text-[#A09F9A] tracking-[0.14em] uppercase select-none">
+          <div data-process-footer class="flex justify-between items-center border-t border-[#E4E3DD] pt-fluid-gap-sm mt-auto sm:mt-fluid-gap-md lg:mt-auto shrink-0 text-[10px] font-mono text-[#A09F9A] tracking-[0.14em] uppercase select-none">
             <span>EXECUTION PIPELINE</span>
             <span data-phase-counter>PHASE 01 / 05</span>
           </div>
@@ -838,3 +845,132 @@ const dyn = (active: boolean, build: (active: boolean) => string) => {
         </div>
       </div>
     </section>
+
+<style>
+  /* Below lg the section stacks: heading, tabs, card deck, phase text and footer share one
+     100dvh frame. The deck keeps its 250x181 design size and scales to the height left over
+     (tan(atan2()) turns a ratio of two lengths into a number), so short screens never clip. */
+  @media (max-width: 63.99rem) {
+    [data-stack] {
+      flex: 1 1 0%;
+      min-height: 0;
+    }
+    [data-deck] {
+      flex: 0 1 13.5rem;
+      min-height: 0;
+      width: 100%;
+      margin: 0;
+      container-type: size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-deck] > div {
+      flex: none;
+      width: 15.625rem;
+      height: 11.32rem;
+      transform: scale(min(1, tan(atan2(100cqh - 1.5rem, 11.32rem)), tan(atan2(100cqw - 1rem, 15.625rem))));
+    }
+  }
+
+  /* Short portrait screens: drop the intro line and tighten the stack. */
+  @media (max-width: 63.99rem) and (orientation: portrait) and (max-height: 47.49rem) {
+    [data-frame] {
+      padding-top: 6.25rem;
+    }
+    [data-intro] {
+      display: none;
+    }
+    [data-stack] {
+      padding-top: 0;
+      row-gap: 0.75rem;
+    }
+    [data-stack-text] {
+      margin-top: 0;
+    }
+    [data-stack-text] h3 {
+      margin-top: 0.75rem;
+    }
+  }
+
+  /* Short landscape screens (phones on their side, small tablet windows): the heading goes on
+     one line and the deck sits beside the phase text. */
+  @media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 47.49rem) {
+    [data-frame] {
+      padding-top: 5.75rem;
+    }
+    [data-break] {
+      display: none;
+    }
+    [data-stack] {
+      display: grid;
+      grid-template-columns: minmax(0, min(17rem, 30vw)) minmax(0, 26rem);
+      grid-template-rows: auto minmax(0, 1fr);
+      justify-content: center;
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+      row-gap: 0.75rem;
+      padding-top: 0;
+    }
+    [data-stack-tabs] {
+      grid-column: 1 / -1;
+    }
+    [data-deck] {
+      height: 100%;
+      max-height: 13.5rem;
+      align-self: center;
+    }
+    [data-stack-text] {
+      margin: 0;
+      padding-inline: 0;
+      align-self: center;
+      align-items: flex-start;
+      text-align: left;
+    }
+    [data-stack-text] h3 {
+      margin-top: 0.5rem;
+    }
+    [data-stack-text] p {
+      max-width: none;
+    }
+  }
+  @media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 37.49rem) {
+    [data-intro] {
+      display: none;
+    }
+  }
+
+  /* Very short screens: the progress footer repeats what the active tab already shows, so it
+     makes way; portrait screens also set the heading on one line. */
+  @media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 29.99rem),
+    (max-width: 63.99rem) and (orientation: portrait) and (max-height: 37.49rem) {
+    [data-process-footer] {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 29.99rem) {
+    [data-stack-text] h3 {
+      margin-top: 0.25rem;
+      font-size: 1.125rem;
+    }
+    [data-stack-text] p {
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+    [data-stack-text] > div {
+      margin-top: 0.5rem;
+    }
+  }
+  @media (max-width: 63.99rem) and (orientation: portrait) and (max-height: 37.49rem) {
+    [data-break] {
+      display: none;
+    }
+    [data-frame] h2 {
+      font-size: 1.5rem;
+    }
+  }
+  @media (max-width: 63.99rem) and (orientation: landscape) and (min-width: 48rem) and (max-height: 47.49rem) {
+    [data-frame] {
+      padding-top: 5rem;
+    }
+  }
+</style>
