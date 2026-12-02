@@ -97,7 +97,25 @@ function reveals() {
   ScrollTrigger.batch(targets, {
     start: "clamp(top 88%)",
     once: true,
-    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.08, overwrite: true }),
+    onEnter: (batch) => {
+      const above: HTMLElement[] = [];
+      const visible: HTMLElement[] = [];
+      (batch as HTMLElement[]).forEach((el) => {
+        if (el.getBoundingClientRect().bottom < 0) above.push(el);
+        else visible.push(el);
+      });
+      if (above.length) gsap.set(above, { opacity: 1, y: 0, overwrite: true });
+      if (visible.length) {
+        gsap.to(visible, {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          ease: EASE,
+          stagger: (i) => Math.min(i, 4) * 0.06,
+          overwrite: true,
+        });
+      }
+    },
   });
 }
 
@@ -253,9 +271,10 @@ function question() {
       { scaleX: 0 },
       {
         scaleX: 1,
-        ease: "none",
-        stagger: 0.5,
-        scrollTrigger: { trigger: ".strike", start: "clamp(top 85%)", end: "center 55%", scrub: 0.4 },
+        duration: 0.45,
+        ease: "power3.inOut",
+        stagger: 0.12,
+        scrollTrigger: { trigger: ".strike", start: "clamp(top 78%)", once: true },
       },
     );
   }

@@ -139,18 +139,31 @@ export function initWalk() {
 /** Highlight the nav link of the section in view. */
 export function initNavSpy() {
   const links = [...document.querySelectorAll<HTMLAnchorElement>(".hdr__nav a[href^='#']")];
-  const map = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const active = new Set<string>();
+  const sync = () => {
+    let matched = false;
+    links.forEach((a) => {
+      const id = a.hash.slice(1);
+      if (!matched && active.has(id)) {
+        a.setAttribute("aria-current", "location");
+        matched = true;
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+  };
   const io = new IntersectionObserver(
-    (entries) =>
+    (entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.removeAttribute("aria-current"));
-        map.get(e.target.id)?.setAttribute("aria-current", "location");
-      }),
-    { rootMargin: "-40% 0px -55% 0px" },
+        if (e.isIntersecting) active.add(e.target.id);
+        else active.delete(e.target.id);
+      });
+      sync();
+    },
+    { rootMargin: "-30% 0px -55% 0px" },
   );
-  map.forEach((_, id) => {
-    const el = document.getElementById(id);
+  links.forEach((a) => {
+    const el = document.getElementById(a.hash.slice(1));
     if (el) io.observe(el);
   });
 }
