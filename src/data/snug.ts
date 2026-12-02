@@ -19,16 +19,6 @@ export const DATA_SOURCE = "Garment chest, regular-fit t-shirts, from each brand
 /** Reference brands shown in the demo (regular-fit tees, real figures). */
 export const BRANDS: Chart[] = [
   {
-    id: "bewakoof",
-    name: "Bewakoof",
-    sizes: [
-      { size: "S", chest: 96.5 },
-      { size: "M", chest: 101.6 },
-      { size: "L", chest: 106.7 },
-      { size: "XL", chest: 111.8 },
-    ],
-  },
-  {
     id: "nobero",
     name: "Nobero",
     sizes: [
@@ -63,7 +53,7 @@ export const SAMPLE_STORE: Chart = {
   ],
 };
 
-export const REFERENCE_BRANDS = ["Being Human", "Bewakoof", "Nobero", "Snitch", "The Bear House"];
+export const REFERENCE_BRANDS = ["Being Human", "Nobero", "Snitch", "The Bear House"];
 
 export const PLANS = [
   { name: "Starter", price: "₹999", period: "per 30 days", allowance: 10000, allowanceLabel: "10,000", note: "recommendations" },
