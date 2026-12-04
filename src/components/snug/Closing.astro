@@ -11,13 +11,16 @@ const taglineWords = "Measure twice. Ship once.".split(" ");
     <div class="pricing__head">
       <p class="eyebrow">Pricing</p>
       <h2 id="pricing-title" class="h2">Priced by answers given.</h2>
-      <p class="body-l">A recommendation is one size answer for one shopper. Billed through Shopify every 30 days.</p>
+      <p class="body-l">A recommendation is one size answer for one shopper. Starter and Growth are billed through Shopify every 30 days.</p>
     </div>
     <ul class="plans" role="list">
       {
         PLANS.map((p) => (
           <li class:list={["plan", { "plan--feature": p.name === "Growth" }]}>
-            <h3 class="plan__name mono-s">{p.name}</h3>
+            <div class="plan__head">
+              <h3 class="plan__name mono-s">{p.name}</h3>
+              {p.name === "Growth" && <p class="tagpill plan__badge mono-s">Popular</p>}
+            </div>
             <p class="plan__price">
               <b>{p.price}</b>
               <span>{p.period}</span>

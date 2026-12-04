@@ -1,5 +1,5 @@
 ---
-import { BRANDS, SAMPLE_STORE, translate, DATA_SOURCE, FOUNDING } from "../../data/snug";
+import { BRANDS, SAMPLE_STORE, translate } from "../../data/snug";
 import BookButton from "./BookButton.astro";
 
 // The tape runs from 90 to 124 cm. Positions are percentages along it.
@@ -17,7 +17,7 @@ const match = translate(ref.chest, SAMPLE_STORE);
 // Ticks are CSS gradients sized in tape-relative percentages. Inch ticks start at the
 // first quarter inch on the tape; --off is that offset as a percentage of the tape.
 const inchOffset = ((Math.ceil(inch(MIN) * 4) / 4) * 2.54 - MIN) / (MAX - MIN) * 100;
-const cmLabels = Array.from({ length: MAX - MIN - 3 }, (_, i) => MIN + 1 + i);
+const cmLabels = Array.from({ length: MAX - MIN - 3 }, (_, i) => MIN + 1 + i).filter((n) => n % 5 === 0);
 const inLabels: number[] = [];
 for (let i = Math.ceil(inch(MIN)); i < Math.floor(inch(MAX)); i++) inLabels.push(i);
 
@@ -39,14 +39,12 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
         <BookButton size="lg" />
         <a class="textlink" href="#how">See how it works</a>
       </div>
-      <p class="hero__status mono-s">In beta · Founding Five: {FOUNDING.open} of {FOUNDING.total} spots open</p>
     </div>
   </div>
 
   <div class="tx" data-translator data-payload={payload}>
     <div class="wrap tx__top">
       <form aria-describedby="tx-note">
-        <p class="tx__try mono-s" aria-hidden="true">Try it</p>
         <div class="tx__sentence">
           <fieldset class="seg-group">
             <legend class="tx__word">I wear size</legend>
@@ -62,7 +60,7 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
             </div>
           </fieldset>
           <fieldset class="seg-group">
-            <legend class="tx__word">in tees from</legend>
+            <legend class="tx__word">in</legend>
             <div class="seg seg--brand">
               {
                 BRANDS.map((b) => (
@@ -138,10 +136,10 @@ const payload = JSON.stringify({ min: MIN, max: MAX, brands: BRANDS, store: SAMP
         A size <b data-w-size>{ref.size}</b> from <b data-w-brand>{brand.name}</b> measures <b data-w-ref>{fmt(ref.chest)} cm</b> across the
         chest. SAHAJ’s <b data-w-match>{match.size}</b> is <b data-w-mchest>{match.chest.toFixed(1)} cm</b>, the closest match, <span
           data-w-delta>{fmt(match.delta)} cm</span
-        > away.<span class="tx__close" data-close hidden></span>
+        > away. <span class="tx__close" data-close hidden></span>
       </p>
       <p class="tx__note note" id="tx-note">
-        SAHAJ is a made-up sample store. Brand figures are real: {DATA_SOURCE}
+        SAHAJ is a sample store. Brand figures are real (regular-fit tees, Sep 2026).
       </p>
       <p class="sr-only" aria-live="polite" data-live></p>
     </div>

@@ -1,15 +1,25 @@
 ---
-import { REFERENCE_BRANDS } from "../../data/snug";
+import { REFERENCE_BRANDS, SAMPLE_STORE } from "../../data/snug";
 
-const setup = [
-  { t: "Pick reference brands", b: "Choose which brands your shoppers can compare against." },
-  { t: "Map your products", b: "Tell Snug each product’s garment, fit and gender." },
-  { t: "Add your size charts", b: "Chest in centimetres, typed in or from the CSV template." },
-  { t: "Switch the widget on", b: "Style the button and dialog to match your theme." },
+// A simplified drawing of the setup guide in the Snug admin: its six steps, in its order.
+// Nothing in it is interactive. The markup is the finished state; motion.ts plays it in once.
+type Step = { id: "plan" | "brands" | "guide" | "assign" | "embed" | "widget"; t: string; b: string; status?: string };
+const steps: Step[] = [
+  { id: "plan", t: "Choose a plan", b: "Starter or Growth, billed through Shopify. Enterprise is priced with you." },
+  { id: "brands", t: "Choose reference brands", b: "Pick the brands your shoppers can compare against." },
+  { id: "guide", t: "Add a size guide", b: "Chest and length for each size, in cm or inches. CSV imports use centimetres." },
+  { id: "assign", t: "Assign size guides to products", b: "Tell Snug who each product is for, its garment and its fit." },
+  { id: "embed", t: "Turn on the Snug app embed in your theme", b: "One switch in your theme editor’s app embeds.", status: "App embed" },
+  { id: "widget", t: "Turn on the widget", b: "Set the button text and colours, where the button sits and where the size finder opens.", status: "Widget" },
+];
+const assignment = [
+  { k: "Shoppers", v: "Men" },
+  { k: "Garment", v: "T-shirt" },
+  { k: "Fit", v: "Regular" },
 ];
 const facts = [
   { k: "Made for", v: "Shopify. T-shirts. Polos." },
-  { k: "Widget script", v: "About 9.5 KB. The dialog loads on tap." },
+  { k: "Widget script", v: "About 9.5 KB. The dialog loads only when a shopper reaches for the button." },
   { k: "Shopper data", v: "Brand, garment and size. Nothing about their body." },
   { k: "Analytics", v: "Requests, confidence, top brands and sizes." },
 ];
@@ -22,21 +32,110 @@ const facts = [
       <h2 id="setup-title" class="h2">Set up once, inside Shopify.</h2>
       <p class="body-l">No code to write. For the Founding Five, we do the setup with you.</p>
     </div>
-    <ol class="setup__list" role="list">
-      {
-        setup.map((s, i) => (
-          <li>
-            <span class="setup__n mono-s">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <h3 class="setup__t">{s.t}</h3>
-              <p class="setup__b">{s.b}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <figure class="setup__demo" aria-label="Snug setup checklist in Shopify admin">
+      <div class="kit">
+        <div class="kit__bar mono-s">
+          <p>Snug · Shopify admin</p>
+          <p class="kit__count">
+            <span aria-hidden="true"><span data-setup-count>{steps.length}</span> of {steps.length} <span class="kit__word">steps </span>done</span>
+            <span class="sr-only">{steps.length} of {steps.length} steps done</span>
+          </p>
+        </div>
+        <div class="kit__tape" aria-hidden="true"><span class="kit__fill"></span></div>
+        <ol class="kit__steps" role="list">
+          {
+            steps.map((s, i) => (
+              <li class="kit__step">
+                <svg class="kit__check" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+                  <circle class="kit__ring" cx="14" cy="14" r="12.75" />
+                  <circle class="kit__disc" cx="14" cy="14" r="13.5" />
+                  <path class="kit__tick" d="M8.25 14.5l3.9 3.9 7.6-8.3" pathLength="1" />
+                </svg>
+                <span class="kit__n mono-s" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div class="kit__title">
+                  <h3>
+                    {s.t}
+                    <span class="sr-only"> (done)</span>
+                  </h3>
+                  {s.id === "guide" && <p class="kit__tag">Sample · {SAMPLE_STORE.name}</p>}
+                </div>
+                <p class="kit__b">{s.b}</p>
+                {s.id !== "plan" && (
+                  <div class="kit__ctl">
+                    {s.id === "brands" && (
+                      <ul class="kit__chips" role="list" aria-label="Reference brands">
+                        {REFERENCE_BRANDS.map((b) => (
+                          <li class="kit__chip">
+                            <svg class="kit__box" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+                              <rect width="14" height="14" rx="4" />
+                              <path d="M3.4 7.3l2.4 2.4 4.8-5.2" />
+                            </svg>
+                            {b}
+                            <span class="sr-only"> (selected)</span>
+                          </li>
+                        ))}
+                        <li class="kit__chip kit__chip--ask">
+                          <span aria-hidden="true">+</span> Request a brand
+                        </li>
+                      </ul>
+                    )}
+                    {s.id === "guide" && (
+                      <table class="kit__table">
+                        <caption class="sr-only">Sample size guide for {SAMPLE_STORE.name}, a made-up store</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Size</th>
+                            {SAMPLE_STORE.sizes.map((z) => (
+                              <th scope="col">{z.size}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Chest (cm)</th>
+                            {SAMPLE_STORE.sizes.map((z) => (
+                              <td>{z.chest}</td>
+                            ))}
+                          </tr>
+                        </tbody>
+                      </table>
+                    )}
+                    {s.id === "assign" && (
+                      <dl class="kit__fields">
+                        {assignment.map((f) => (
+                          <div>
+                            <dt>{f.k}</dt>
+                            <dd>
+                              {f.v}
+                              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8l3.5-3.5" />
+                              </svg>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    {s.status && (
+                      <dl class="kit__status">
+                        <div>
+                          <dt>{s.status}</dt>
+                          <dd class="kit__badge">On</dd>
+                        </div>
+                      </dl>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <figcaption class="kit__note">Simplified view of the Snug admin. {SAMPLE_STORE.name} is a <span>made-up</span> sample store.</figcaption>
+    </figure>
   </div>
-  <div class="wrap">
+  <div class="wrap setup__facts">
     <dl class="facts">
       {
         facts.map((f) => (
@@ -47,13 +146,6 @@ const facts = [
         ))
       }
     </dl>
-    <div class="brands">
-      <p class="mono-s">Shoppers can compare against, today</p>
-      <ul role="list" class="brands__list">
-        {REFERENCE_BRANDS.map((b) => <li>{b}</li>)}
-        <li class="brands__more">+ the brands your shoppers wear</li>
-      </ul>
-      <p class="note brands__legal">Brand names belong to their owners. Snug is not affiliated with them; figures come from their public size charts.</p>
-    </div>
+    <p class="note facts__legal">Brand names belong to their owners. Snug is not affiliated with them; figures come from their public size charts.</p>
   </div>
 </section>

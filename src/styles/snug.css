@@ -239,9 +239,11 @@ h3 {
 .h2 + .body-l {
   margin-top: clamp(20px, 2.2vw, 32px);
 }
-.h2:has(.hl),
-.statement {
+.h2:has(.hl) {
   line-height: 1.06;
+}
+.statement {
+  line-height: 1.14;
 }
 .ruled {
   position: relative;
@@ -398,6 +400,11 @@ h3 {
 .ruler__read {
   display: none;
 }
+@media (max-width: 899px) {
+  .ruler__tape {
+    display: none;
+  }
+}
 @media (min-width: 900px) {
   /* The strip is the scroll track: click anywhere on it to jump, drag the cm chip to scroll. */
   .ruler {
@@ -552,12 +559,17 @@ h3 {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding-top: calc(var(--hdr-h) + clamp(20px, 3.6vh, 48px));
-  padding-bottom: clamp(48px, 6vw, 88px);
+  padding-top: var(--hdr-h);
+  padding-bottom: clamp(44px, 5.5vw, 80px);
+  --tx-above-mid: 385px;
 }
 .hero__intro {
   display: grid;
-  gap: 24px;
+  gap: 20px;
+  align-content: center;
+  min-height: calc(100svh - var(--hdr-h) - var(--tx-above-mid));
+  padding-top: clamp(20px, 4svh, 48px);
+  padding-bottom: clamp(28px, 6svh, 72px);
 }
 .hero__title {
   font-size: clamp(3rem, 13.2vw, 4.5rem);
@@ -588,11 +600,11 @@ h3 {
 }
 .hero__side {
   display: grid;
-  gap: 24px;
-  align-content: end;
+  gap: 20px;
+  align-content: start;
 }
 .lede {
-  font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   line-height: 1.5;
   color: var(--body);
   max-width: 30em;
@@ -603,44 +615,34 @@ h3 {
   align-items: center;
   gap: 16px 28px;
 }
-.hero__status {
-  color: var(--mute);
-}
 @media (max-width: 559px) {
   .hero {
-    padding-top: calc(var(--hdr-h) + 12px);
-    padding-bottom: 40px;
+    --tx-above-mid: 384px;
+    padding-bottom: 36px;
   }
   .hero__title {
-    font-size: clamp(2.75rem, 12vw, 4rem);
+    font-size: clamp(2.65rem, 11.5vw, 3.75rem);
   }
   .lede {
-    font-size: 1rem;
+    font-size: 0.96875rem;
     line-height: 1.45;
-  }
-  .hero__status {
-    display: none;
   }
   .hero__intro {
     gap: 10px;
+    padding-block: 14px 20px;
   }
   .hero__side {
-    gap: 12px;
+    gap: 14px;
   }
   .hero__ctas {
-    gap: 10px;
+    gap: 10px 18px;
   }
   .hero__ctas .btn--lg {
-    padding: 14px 20px;
-  }
-  .tx {
-    margin-top: 14px;
+    padding: 13px 18px;
+    font-size: 0.96875rem;
   }
   .tx__top {
     gap: 12px;
-  }
-  .tx__try {
-    margin-bottom: 6px;
   }
   .tx__sentence {
     gap: 8px;
@@ -648,45 +650,38 @@ h3 {
   .seg-group {
     gap: 6px;
   }
+  .tx__out {
+    width: 100%;
+    justify-content: space-between;
+  }
   .tx__result {
-    width: 68px;
-    border-radius: 15px;
+    width: 60px;
+    border-radius: 14px;
   }
   .tx__letter {
-    font-size: 2.35rem;
+    font-size: 2.125rem;
   }
-  .tape-wrap {
-    margin-top: 10px;
-    --lane: 52px;
+}
+@media (min-width: 720px) {
+  .hero {
+    --tx-above-mid: 282px;
   }
-  .tape {
-    height: 84px;
-  }
-  .needle__line {
-    height: 84px;
-  }
-  .gap {
-    top: calc(var(--lane) + 84px - 6px);
-  }
-  .tape__nums--in {
-    top: 15px;
-  }
-  .tape__nums--cm {
-    bottom: 18px;
-  }
-  .hero__ctas .btn {
-    width: 100%;
+  .hero__title {
+    font-size: clamp(3.75rem, 9.2vw, 5.25rem);
   }
 }
 @media (min-width: 1024px) {
+  .hero {
+    --tx-above-mid: 240px;
+  }
   .hero__intro {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     column-gap: clamp(40px, 5vw, 96px);
-    row-gap: 28px;
+    row-gap: 24px;
     align-items: start;
   }
   .hero__title {
-    font-size: clamp(4.75rem, 7.6vw, 8.25rem);
+    font-size: clamp(4.5rem, 7.2vw, 7.75rem);
   }
   .hero__side {
     padding-top: 0.35rem;
@@ -695,32 +690,18 @@ h3 {
 
 /* ---------- Translator ---------- */
 .tx {
-  margin-top: clamp(24px, 2.5vw, 36px);
+  margin-top: 0;
 }
 .tx__top {
   display: grid;
-  gap: 24px;
-  align-items: end;
-}
-.tx__try {
-  display: inline-flex;
+  gap: 20px;
   align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-.tx__try::before {
-  content: "";
-  width: 18px;
-  height: 2px;
-  background: var(--ink);
 }
 .tx__sentence {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
+  gap: 12px 18px;
 }
 .seg-group {
   border: 0;
@@ -807,9 +788,9 @@ h3 {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(92px, 8.4vw, 120px);
+  width: clamp(72px, 6.4vw, 88px);
   aspect-ratio: 1;
-  border-radius: clamp(18px, 1.6vw, 24px);
+  border-radius: clamp(14px, 1.4vw, 18px);
   background: var(--ink);
   color: var(--y);
   overflow: hidden;
@@ -818,16 +799,16 @@ h3 {
 .tx__letter {
   grid-area: 1 / 1;
   font-weight: 700;
-  font-size: clamp(3.25rem, 5.6vw, 5rem);
+  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
   letter-spacing: -0.05em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .tx__letter[data-len="2"] {
-  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  font-size: clamp(2rem, 3.2vw, 2.875rem);
 }
 .tx__letter[data-len="3"] {
-  font-size: clamp(2rem, 3.2vw, 2.875rem);
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
 }
 @media (max-width: 719px) {
   .tx__sentence {
@@ -893,9 +874,10 @@ h3 {
 .tape-wrap {
   position: relative;
   overflow-x: clip;
-  margin-top: clamp(16px, 2vw, 28px);
+  margin-top: clamp(20px, 2.4vw, 32px);
   margin-right: var(--ruler-w);
-  --lane: 64px;
+  --lane: 58px;
+  --tape-h: 92px;
 }
 .lane {
   position: relative;
@@ -906,7 +888,7 @@ h3 {
   left: var(--gutter);
   color: var(--mute);
   font-weight: 700;
-  display: none;
+  font-size: 0.625rem;
 }
 .lane--ref .lane__name {
   top: 6px;
@@ -926,7 +908,7 @@ h3 {
   left: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 3px;
   transform: translateX(-50%);
   flex-direction: column;
 }
@@ -940,9 +922,9 @@ h3 {
 .mk__in::after {
   content: "";
   width: 2px;
-  height: 10px;
+  height: 7px;
   background: var(--ink);
-  opacity: 0.5;
+  opacity: 0.52;
   transition: opacity 0.3s;
 }
 .lane--store .mk__in::after {
@@ -951,17 +933,19 @@ h3 {
 .mk b {
   display: grid;
   place-items: center;
-  min-width: 30px;
-  height: 26px;
+  min-width: 28px;
+  height: 24px;
   padding: 0 6px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid rgb(17 17 17 / 0.5);
   border-radius: 7px;
   background: var(--paper);
+  color: var(--body);
   font-family: var(--sans);
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
   transition:
     background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
     color 0.35s var(--ease),
     transform 0.45s var(--ease);
 }
@@ -970,12 +954,15 @@ h3 {
   font-style: normal;
   font-family: var(--mono);
   font-size: 0.75rem;
+  line-height: 1;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .mk.is-on b {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--y);
+  font-weight: 700;
   transform: scale(1.08);
 }
 .mk.is-on .mk__in::after {
@@ -987,7 +974,7 @@ h3 {
 }
 .tape {
   position: relative;
-  height: 100px;
+  height: var(--tape-h);
   background: var(--y);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
@@ -1000,43 +987,43 @@ h3 {
 /* Centimetre edge (bottom): 5 cm, 1 cm, 5 mm and (wide screens) 1 mm marks. */
 .tape__ticks--cm {
   inset: auto 0 0 0;
-  height: 26px;
+  height: 20px;
   --cm: calc(100% / 34);
   background:
-    repeating-linear-gradient(to right, var(--ink) 0 1.75px, transparent 1.75px calc(var(--cm) * 5)) left bottom / 100% 26px no-repeat,
-    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) var(--cm)) left bottom / 100% 18px no-repeat,
-    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) calc(var(--cm) / 2)) left bottom / 100% 12px no-repeat;
+    repeating-linear-gradient(to right, var(--ink) 0 1.75px, transparent 1.75px calc(var(--cm) * 5)) left bottom / 100% 20px no-repeat,
+    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) var(--cm)) left bottom / 100% 14px no-repeat,
+    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) calc(var(--cm) / 2)) left bottom / 100% 9px no-repeat;
 }
 /* Inch edge (top): starts at the first quarter inch on the tape. 1 inch = 2.54 cm. */
 .tape__ticks--in {
   top: 0;
   right: 0;
   left: calc(var(--off) * 1%);
-  height: 22px;
+  height: 14px;
   --span: calc(34 - var(--off) * 0.34);
   --q: calc(100% * 0.635 / var(--span));
   --i: calc(100% * 2.54 / var(--span));
   background:
-    repeating-linear-gradient(to right, transparent 0 calc(var(--i) / 2), var(--ink) calc(var(--i) / 2) calc(var(--i) / 2 + 1.75px), transparent calc(var(--i) / 2 + 1.75px) var(--i)) left top / 100% 22px no-repeat,
-    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) calc(var(--q) * 2)) left top / 100% 14px no-repeat,
-    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) var(--q)) left top / 100% 9px no-repeat;
+    repeating-linear-gradient(to right, transparent 0 calc(var(--i) / 2), var(--ink) calc(var(--i) / 2) calc(var(--i) / 2 + 1.75px), transparent calc(var(--i) / 2 + 1.75px) var(--i)) left top / 100% 14px no-repeat,
+    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) calc(var(--q) * 2)) left top / 100% 9px no-repeat,
+    repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) var(--q)) left top / 100% 5px no-repeat;
 }
 @media (min-width: 1280px) {
   .tape__ticks--cm {
     background:
-      repeating-linear-gradient(to right, var(--ink) 0 1.75px, transparent 1.75px calc(var(--cm) * 5)) left bottom / 100% 26px no-repeat,
-      repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) var(--cm)) left bottom / 100% 19px no-repeat,
-      repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) calc(var(--cm) / 2)) left bottom / 100% 13px no-repeat,
-      repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px calc(var(--cm) / 10)) left bottom / 100% 7px no-repeat;
+      repeating-linear-gradient(to right, var(--ink) 0 1.75px, transparent 1.75px calc(var(--cm) * 5)) left bottom / 100% 20px no-repeat,
+      repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) var(--cm)) left bottom / 100% 14px no-repeat,
+      repeating-linear-gradient(to right, var(--ink) 0 var(--t), transparent var(--t) calc(var(--cm) / 2)) left bottom / 100% 9px no-repeat,
+      repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px calc(var(--cm) / 10)) left bottom / 100% 5px no-repeat;
   }
 }
 .tape__nums {
   position: absolute;
   inset-inline: 0;
-  height: 14px;
+  height: 12px;
   font-family: var(--mono);
   font-size: 0.625rem;
-  line-height: 14px;
+  line-height: 12px;
   font-variant-numeric: tabular-nums;
 }
 .tape__nums span {
@@ -1049,13 +1036,11 @@ h3 {
   transform: translateX(-50%);
 }
 .tape__nums--in {
-  top: 19px;
+  top: 13px;
+  color: rgb(17 17 17 / 0.72);
 }
 .tape__nums--cm {
-  bottom: 23px;
-}
-.tape__nums--cm span:not(.l5) {
-  display: none;
+  bottom: 18px;
 }
 .tape__nums .l5 {
   font-weight: 700;
@@ -1077,20 +1062,21 @@ h3 {
   position: absolute;
   left: -1px;
   top: var(--lane);
-  height: 100px;
+  height: var(--tape-h);
   width: 2px;
   background: var(--ink);
 }
 .needle__tag {
   position: absolute;
   left: 0;
-  top: 50%;
+  /* Sit just above the tape centerline so the readout pill stays whole when half the tape peeks at the fold. */
+  top: calc(var(--lane) + var(--tape-h) * 0.41);
   z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 9px;
-  border-radius: 8px;
+  padding: 4px 8px;
+  border-radius: 7px;
   background: var(--ink);
   color: var(--y);
   font-family: var(--mono);
@@ -1112,8 +1098,8 @@ h3 {
 .gap {
   position: absolute;
   inset-inline: 0;
-  top: calc(var(--lane) + 100px - 6px);
-  height: 6px;
+  top: calc(var(--lane) + var(--tape-h) + 2px);
+  height: 3px;
   background: var(--ink);
   transform-origin: left;
   transform: translateX(calc(var(--a) * 1%)) scaleX(calc((var(--b) - var(--a)) / 100));
@@ -1121,11 +1107,11 @@ h3 {
 }
 .tx__bottom {
   display: grid;
-  gap: 16px;
-  margin-top: clamp(20px, 2.4vw, 32px);
+  gap: 12px;
+  margin-top: clamp(16px, 2vw, 24px);
 }
 .tx__why {
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
   line-height: 1.5;
   color: var(--body);
   max-width: 44em;
@@ -1156,52 +1142,33 @@ h3 {
   max-width: 70em;
   font-size: 0.75rem;
 }
-@media (min-width: 720px) {
-  .mk i {
-    display: block;
-  }
-  .lane__name {
-    display: block;
+@media (max-width: 559px) {
+  .tape-wrap {
+    margin-top: 14px;
+    --lane: 54px;
+    --tape-h: 88px;
   }
 }
 @media (min-width: 900px) {
   .tape-wrap {
-    --lane: 64px;
+    --lane: 58px;
+    --tape-h: 96px;
   }
-  .tape {
-    height: 120px;
+  .lane__name {
+    font-size: 0.75rem;
   }
-  .gap {
-    top: calc(var(--lane) + 120px - 6px);
-  }
-  .needle__line {
-    height: 120px;
-  }
-  .tape__nums--in {
-    top: 24px;
-  }
-  .tape__nums--cm {
-    bottom: 28px;
-  }
-
   .tape__nums {
     font-size: 0.6875rem;
   }
   .tx__bottom {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 64px;
+    gap: 48px;
     align-items: start;
   }
   .tx__note {
     text-align: right;
     justify-self: end;
     max-width: 38em;
-  }
-}
-
-@media (min-width: 1280px) {
-  .tape__nums--cm span:not(.l5) {
-    display: block;
   }
 }
 
@@ -1375,11 +1342,18 @@ h3 {
   white-space: nowrap;
 }
 .bar__val b {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
   font-family: var(--mono);
   font-weight: 700;
   font-size: clamp(1.5rem, 2.6vw, 2.25rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+.bar__val b small {
+  font-size: 0.52em;
+  font-weight: 700;
 }
 .bar__val i {
   font-style: normal;
@@ -1394,8 +1368,9 @@ h3 {
   position: absolute;
   inset: 0;
   width: calc(var(--w) * 1%);
+  --step: calc(100% / (var(--cm, 12) * 2));
   background:
-    repeating-linear-gradient(to right, var(--ink) 0 3px, transparent 3px 12px) left bottom / 100% 18px no-repeat,
+    repeating-linear-gradient(to right, var(--ink) 0 2.5px, transparent 2.5px var(--step)) left bottom / 100% 18px no-repeat,
     linear-gradient(var(--ink), var(--ink)) left top / 100% 24px no-repeat;
   transform-origin: left;
 }
@@ -1462,10 +1437,12 @@ h3 {
   place-items: center;
   min-width: 1.4em;
   padding: 0 0.15em;
+  margin-right: 0.1em;
+  vertical-align: -0.04em;
   border: 2px solid var(--ink);
   border-radius: 0.22em;
-  font-size: 0.85em;
-  line-height: 1.25;
+  font-size: 0.82em;
+  line-height: 1.2;
 }
 @media (min-width: 1024px) {
   .problem__grid {
@@ -2339,36 +2316,287 @@ h3 {
   display: grid;
   gap: 48px;
 }
-.setup__list {
-  display: grid;
-  gap: 32px 40px;
+.setup__demo {
+  min-width: 0;
 }
-.setup__list li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
+/* The setup checklist, drawn Snug's way: a measuring tape for the progress bar, ink checks. */
+.kit {
+  --edge: rgb(17 17 17 / 0.26);
+  overflow: hidden;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 18px 34px -26px rgb(17 17 17 / 0.22);
 }
-.setup__n {
+.kit__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 16px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  padding-top: 4px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
-.setup__t {
-  font-size: 1.375rem;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+.kit__count {
+  font-variant-numeric: tabular-nums;
 }
-.setup__b {
-  margin-top: 6px;
+.kit__tape {
+  position: relative;
+  height: 22px;
+  background: var(--paper);
+  border-block: 1.5px solid var(--ink);
+}
+.kit__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--y);
+  transform-origin: left;
+}
+/* One vector layer keeps the tape's measuring marks crisp and aligned at every rendered width. */
+.kit__tape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 22' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23111111' shape-rendering='crispEdges'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' d='M10 16v6 M20 16v6 M30 16v6 M40 16v6 M60 16v6 M70 16v6 M80 16v6 M90 16v6 M110 16v6 M120 16v6 M130 16v6 M140 16v6 M160 16v6 M170 16v6 M180 16v6 M190 16v6 M210 16v6 M220 16v6 M230 16v6 M240 16v6 M260 16v6 M270 16v6 M280 16v6 M290 16v6 M310 16v6 M320 16v6 M330 16v6 M340 16v6 M360 16v6 M370 16v6 M380 16v6 M390 16v6 M410 16v6 M420 16v6 M430 16v6 M440 16v6 M460 16v6 M470 16v6 M480 16v6 M490 16v6 M510 16v6 M520 16v6 M530 16v6 M540 16v6 M560 16v6 M570 16v6 M580 16v6 M590 16v6'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' d='M50 11v11 M150 11v11 M250 11v11 M350 11v11 M450 11v11 M550 11v11'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='2' d='M100 4v18 M200 4v18 M300 4v18 M400 4v18 M500 4v18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.kit__step {
+  display: grid;
+  grid-template-columns: 28px auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
+  padding: 14px 16px 16px;
+}
+.kit__step + .kit__step {
+  border-top: 1px solid var(--line);
+}
+.kit__check {
+  overflow: visible;
+  fill: none;
+}
+.kit__ring {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-dasharray: 3.2 3.48;
+}
+.kit__disc {
+  fill: var(--ink);
+}
+.kit__tick {
+  stroke: var(--y);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+.kit__n {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.kit__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  /* Centres the first line on the check when the title wraps. */
+  padding-top: 3px;
+}
+.kit__title h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.kit__tag {
+  padding: 2px 7px;
+  border: 1px dashed var(--edge);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--mute);
+}
+.kit__b,
+.kit__ctl {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.kit__b {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--body);
+}
+.kit__ctl {
+  margin-top: 10px;
+}
+.kit__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kit__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 9px 5px 7px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kit__box {
+  flex: none;
+  fill: var(--ink);
+}
+.kit__box path {
+  fill: none;
+  stroke: var(--y);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* A note about requesting brands, kept quiet: it is not a button. */
+.kit__chip--ask {
+  padding-inline: 9px;
+  background: var(--paper);
+  border-style: dashed;
+  border-color: var(--edge);
+  font-weight: 600;
+  color: var(--body);
+}
+.kit__table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.kit__table th,
+.kit__table td {
+  padding: 7px 2px;
+}
+.kit__table thead th {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.kit__table td {
+  font-weight: 500;
+}
+.kit__table th:first-child {
+  width: 6.75em;
+  padding-left: 10px;
+  border-right: 1px solid var(--line);
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--mute);
+}
+.kit__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.kit__fields dt {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mute);
+}
+.kit__fields dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 9px 7px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kit__fields svg {
+  flex: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kit__status {
+  display: flex;
+}
+.kit__status > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kit__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--y);
+  font-weight: 700;
+}
+.kit__badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.kit__note {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.kit__note span {
+  white-space: nowrap;
+}
+.setup__facts {
+  margin-top: clamp(40px, 5vw, 64px);
 }
 .facts {
   display: grid;
-  gap: 24px 32px;
-  margin-top: clamp(56px, 7vw, 96px);
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
 }
 .fact {
-  padding-top: 16px;
-  border-top: 2px solid var(--ink);
+  padding: 18px 20px 20px;
+}
+.fact + .fact {
+  border-top: 1px solid var(--line);
 }
 .fact dt {
   font-weight: 700;
@@ -2381,54 +2609,111 @@ h3 {
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
-.brands {
-  margin-top: clamp(48px, 6vw, 80px);
-}
-.brands > .mono-s:first-child {
-  font-weight: 700;
-  color: var(--mute);
-}
-.brands__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 0;
+.facts__legal {
   margin-top: 16px;
 }
-.brands__list li {
-  font-weight: 700;
-  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+@media (max-width: 419px) {
+  .kit__word {
+    display: none;
+  }
 }
-.brands__list li:not(:nth-last-child(-n + 2))::after {
-  content: "/";
-  margin: 0 0.4em;
-  color: var(--mute);
-  font-weight: 400;
+/* The narrowest phones: three fields and five sizes still sit on one row each. */
+@media (max-width: 379px) {
+  .kit__table {
+    font-size: 0.75rem;
+  }
+  .kit__fields {
+    gap: 6px;
+  }
+  .kit__fields dd {
+    padding: 6px 7px 6px 8px;
+    font-size: 0.75rem;
+  }
 }
-.brands__list .brands__more {
-  color: var(--mute);
-}
-.brands__legal {
-  margin-top: 18px;
-  color: var(--mute);
-  font-size: 0.6875rem;
-}
-@media (min-width: 720px) {
-  .setup__list {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 600px) {
+  .kit__bar {
+    padding: 13px 22px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+  .kit__step {
+    column-gap: 12px;
+    padding: 15px 22px 17px;
+  }
+  .kit__title {
+    padding-top: 2px;
+  }
+  .kit__title h3 {
+    font-size: 1.1875rem;
+  }
+  /* Body and controls line up under the title. */
+  .kit__b,
+  .kit__ctl {
+    grid-column: 3;
   }
   .facts {
     grid-template-columns: 1fr 1fr;
+  }
+  .fact:nth-child(2) {
+    border-top: 0;
+  }
+  .fact:nth-child(even) {
+    border-left: 1px solid var(--line);
   }
 }
 @media (min-width: 1024px) {
   .setup__grid {
+    /* The intro column stays wide enough for the heading to break after the comma. */
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(56px, 7vw, 120px);
+    align-items: start;
+    gap: clamp(48px, 4.5vw, 64px);
+  }
+  /* The intro stays with the reader while the longer checklist scrolls past. */
+  .setup__intro {
+    position: sticky;
+    top: calc(var(--hdr-h) + clamp(24px, 4vh, 48px));
+    align-self: start;
   }
   .facts {
     grid-template-columns: repeat(4, 1fr);
+  }
+  .fact + .fact {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+/* Wide screens: a narrower gutter between the columns gives the panel room for all the brand chips
+   on one row, while the intro stays wide enough for the heading at its largest. */
+@media (min-width: 1440px) {
+  .setup__grid {
+    grid-template-columns: minmax(0, 0.882fr) minmax(0, 1.118fr);
+    gap: 48px;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  .setup__grid {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: 48px;
+  }
+  .kit__chips {
+    gap: 4px;
+  }
+  .kit__chip {
+    gap: 4px;
+    padding: 4px 7px 4px 5px;
+    font-size: 0.75rem;
+  }
+  .kit__chip--ask {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 399px) {
+  .kit__title {
+    gap: 6px 8px;
+  }
+  .kit__tag {
+    padding: 2px 5px;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -2455,6 +2740,17 @@ h3 {
 }
 .plan--feature {
   background: var(--y);
+}
+.plan__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* Same height with or without a badge, so prices line up across the row. */
+  min-height: 26px;
+}
+.plan__badge {
+  margin: 0;
 }
 .plan__name {
   font-weight: 700;
@@ -2806,27 +3102,26 @@ h3 {
   text-decoration-color: var(--ink);
 }
 
-/* Short laptop and 900px desktop screens: keep the whole instrument above the fold. */
-@media (min-width: 1024px) and (max-height: 920px) {
+/* Short laptop screens: keep the top half of the tape anchored at the fold without crowding the intro. */
+@media (min-width: 1024px) and (max-height: 820px) {
   .hero {
-    padding-top: calc(var(--hdr-h) + 18px);
-    padding-bottom: 48px;
+    --tx-above-mid: 192px;
+    padding-bottom: 40px;
   }
   .hero__intro {
-    row-gap: 16px;
+    row-gap: 14px;
+    padding-block: 16px 24px;
   }
   .hero__title {
-    font-size: clamp(4.25rem, 6.6vw, 7.25rem);
-  }
-  .tx {
-    margin-top: 20px;
+    font-size: clamp(3.85rem, 6.2vw, 6.5rem);
   }
   .tape-wrap {
-    margin-top: 12px;
-    --lane: 58px;
+    margin-top: 14px;
+    --lane: 54px;
+    --tape-h: 88px;
   }
   .tx__result {
-    width: clamp(84px, 7.4vw, 104px);
+    width: 72px;
   }
 }
 
@@ -2865,6 +3160,32 @@ h3 {
 .motion .route__out,
 .motion .route .route__back-reveal {
   stroke-dashoffset: 1;
+}
+/* Setup checklist: hidden panel, empty tape, open checks; setup() in motion.ts plays them in. */
+.motion .kit,
+.motion .kit__note {
+  opacity: 0;
+}
+.motion .kit {
+  transform: translateY(32px);
+}
+.motion .kit__fill {
+  transform: scaleX(0);
+}
+.motion .kit__disc,
+.motion .kit__tick {
+  opacity: 0;
+}
+.motion .kit__tick {
+  stroke-dashoffset: 1;
+}
+.motion .kit__ctl {
+  opacity: 0.2;
+  transform: translateY(6px);
+}
+.motion .kit__badge {
+  opacity: 0;
+  transform: scale(0.6);
 }
 /* Large bold text on yellow: 50% ink still clears 3:1, so the unrevealed words stay readable. */
 .motion .tw {

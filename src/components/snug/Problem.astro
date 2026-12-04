@@ -6,11 +6,10 @@ const FROM = 90;
 const TO = 112;
 const rows = [
   { brand: "Nobero", size: "M", cm: 101.6, inch: "40" },
-  { brand: "Nobero", size: "L", cm: 106.7, inch: "42" },
   { brand: "The Bear House", size: "M", cm: 108.0, inch: "42.5", hot: true },
 ];
 const w = (cm: number) => ((cm - FROM) / (TO - FROM)) * 100;
-const noberoL = 106.7;
+const noberoM = 101.6;
 ---
 
 <section class="problem" id="problem" aria-labelledby="problem-title">
@@ -39,21 +38,21 @@ const noberoL = 106.7;
         <ol class="bars__list" role="list">
           {
             rows.map((r) => (
-              <li class:list={["bar", { "bar--hot": r.hot }]} style={`--w:${w(r.cm)};--extra:${r.hot ? ((r.cm - noberoL) / (r.cm - FROM)) * 100 : 0}`}>
+              <li class:list={["bar", { "bar--hot": r.hot }]} style={`--w:${w(r.cm)};--cm:${r.cm - FROM};--extra:${r.hot ? ((r.cm - noberoM) / (r.cm - FROM)) * 100 : 0}`}>
                 <div class="bar__head">
                   <span class="bar__name">
                     {r.brand} <span class="size-chip">{r.size}</span>
                   </span>
                   <span class="bar__val">
                     <b>
-                      <span data-count={r.inch}>{r.inch}</span>″
+                      <span data-count={r.inch}>{r.inch}</span><small>in</small>
                     </b>
                     <i>{r.cm.toFixed(1)} cm</i>
                   </span>
                 </div>
                 <div class="bar__track" aria-hidden="true">
                   <span class="bar__fill">{r.hot && <span class="bar__extra" />}</span>
-                  {r.hot && <span class="bar__delta mono-s">+{(r.cm - noberoL).toFixed(1)} cm past a Nobero L</span>}
+                  {r.hot && <span class="bar__delta mono-s">+{(r.cm - noberoM).toFixed(1)} cm wider</span>}
                 </div>
               </li>
             ))
@@ -61,7 +60,7 @@ const noberoL = 106.7;
         </ol>
         <div class="bars__axis mono-s" aria-hidden="true"><span>{FROM} cm</span><span>{TO} cm</span></div>
         <figcaption id="bars-cap">
-          <p class="bars__punch">A Bear House <b>M</b> is wider than a Nobero <b>L</b>.</p>
+          <p class="bars__punch">Both say <b>M</b>. One is 6.4 cm wider.</p>
           <p class="note">{DATA_SOURCE} The scale starts at {FROM} cm.</p>
         </figcaption>
       </figure>

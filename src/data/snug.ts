@@ -67,7 +67,7 @@ export const FOUNDING = {
   gets: [
     "Your first month free",
     "We set Snug up for you",
-    "A direct line to the two founders",
+    "A direct line to the team",
     "We add the brands your shoppers wear",
     "Featured as a founding brand",
   ],
@@ -97,11 +97,11 @@ export const FAQ = [
   },
   {
     q: "What do I need to set up?",
-    a: "Inside your Shopify admin: pick the reference brands, map your products to a garment and fit, add your size charts (there is a CSV template) and switch the widget on. For the Founding Five, we do this with you.",
+    a: "Inside your Shopify admin: choose a plan, pick reference brands, add a size guide, assign size guides to products, turn on the Snug app embed in your theme, then turn on the widget. For the Founding Five, we do this with you.",
   },
   {
     q: "Will it match my theme?",
-    a: "Yes. You can change the button text, colours and position, and how the dialog looks. The widget script is about 9.5 KB, and the dialog only loads when a shopper opens it.",
+    a: "Yes. You can set the button text and colours, where the button sits and where the size finder opens, and whether to explain the recommendation and show confidence. The widget script is about 9.5 KB, and the dialog only loads when a shopper reaches for the button.",
   },
   {
     q: "What counts as a recommendation?",
