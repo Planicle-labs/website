@@ -72,16 +72,14 @@ function smoothScroll() {
 function reveals() {
   const selectors = [
     ".problem__grid > *",
-    ".ship > *",
+    ".ship",
     ".ask .h2",
     ".ask__col",
     ".walk .h3",
     ".answers__head",
     ".card",
     ".setup__intro",
-    ".setup__list li",
-    ".fact",
-    ".brands",
+    ".setup__facts",
     ".pricing__head",
     ".plan",
     ".pricing__note",
@@ -104,7 +102,15 @@ function reveals() {
         if (el.getBoundingClientRect().bottom < 0) above.push(el);
         else visible.push(el);
       });
-      if (above.length) gsap.set(above, { opacity: 1, y: 0, overwrite: true });
+      // The setup intro is sticky on desktop: leave no inline transform on it once revealed.
+      const unpin = (els: HTMLElement[]) => {
+        const intro = els.find((el) => el.matches(".setup__intro"));
+        if (intro) gsap.set(intro, { clearProps: "transform" });
+      };
+      if (above.length) {
+        gsap.set(above, { opacity: 1, y: 0, overwrite: true });
+        unpin(above);
+      }
       if (visible.length) {
         gsap.to(visible, {
           opacity: 1,
@@ -113,6 +119,7 @@ function reveals() {
           ease: EASE,
           stagger: (i) => Math.min(i, 4) * 0.06,
           overwrite: true,
+          onComplete: () => unpin(visible),
         });
       }
     },
@@ -253,7 +260,7 @@ function route() {
     },
   });
   const intro = gsap.timeline({
-    scrollTrigger: { trigger: fig, start: "clamp(top 75%)", once: true },
+    scrollTrigger: { trigger: fig, start: "clamp(top 92%)", once: true },
     onComplete: () => {
       introDone = true;
       if (onScreen) gsap.delayedCall(1.2, () => onScreen && loop.play());
@@ -285,6 +292,64 @@ function question() {
     duration: 0.8,
     ease: EASE,
     stagger: 0.1,
+  });
+}
+
+/**
+ * The setup panel enters with the intro, then its checklist progresses as more of it is visible.
+ * The tape pauses at each sixth boundary; the count moves only once that row's tick is drawn.
+ */
+function setup() {
+  const kit = document.querySelector<HTMLElement>(".kit");
+  const fill = kit?.querySelector(".kit__fill");
+  const count = kit?.querySelector<HTMLElement>("[data-setup-count]");
+  if (!kit || !fill || !count) return;
+  const steps = gsap.utils.toArray<HTMLElement>(".kit__step", kit);
+
+  const note = kit.parentElement?.querySelector<HTMLElement>(".kit__note");
+  // The panel appears when its own top reaches 88% (beside the intro on desktop, below it when
+  // stacked), then the visual count starts from zero. Screen readers get the finished count.
+  const entrance = gsap.timeline({
+    scrollTrigger: { trigger: kit.parentElement, start: "clamp(top 88%)", once: true },
+    onStart: () => void (count.textContent = "0"),
+  });
+  entrance.fromTo(kit, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 0);
+  if (note) entrance.fromTo(note, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.16);
+
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: kit.parentElement, start: "clamp(top 62%)", once: true },
+  });
+  gsap.set(fill, { scaleX: 0 });
+
+  const FIRST = 0.25;
+  const GAP = 0.32;
+  const FILL = 0.17;
+  const DRAW = 0.16;
+  steps.forEach((step, i) => {
+    const start = FIRST + i * GAP;
+    const land = start + FILL;
+    const tick = step.querySelector(".kit__tick");
+    const ctl = step.querySelector(".kit__ctl");
+    tl.to(fill, { scaleX: (i + 1) / steps.length, duration: FILL, ease: "power2.inOut" }, start)
+      .fromTo(
+        step.querySelector(".kit__disc"),
+        { opacity: 0, scale: 0.4, svgOrigin: "14 14" },
+        { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" },
+        land,
+      )
+      .set(tick, { opacity: 1 }, land + 0.04)
+      // pathLength=1: GSAP must not round the dash offset to whole pixels.
+      .fromTo(
+        tick,
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: DRAW, ease: "power1.out", autoRound: false, onComplete: () => void (count.textContent = String(i + 1)) },
+        land + 0.04,
+      );
+    // The plan step has no controls. The others wait faintly, so a row never looks empty.
+    if (ctl) tl.fromTo(ctl, { opacity: 0.2, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: EASE, autoRound: false }, land);
+    // An "On" badge pops as its own row is ticked, so its capsule is never shown empty.
+    const badge = step.querySelector(".kit__badge");
+    if (badge) tl.fromTo(badge, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, land + 0.04);
   });
 }
 
@@ -327,6 +392,7 @@ export function initMotion() {
   reveals();
   problem();
   question();
+  setup();
   closing();
   // Fonts or late layout can move trigger points; recalculate once everything has settled.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
