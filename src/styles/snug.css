@@ -1928,6 +1928,7 @@ h3 {
   color: var(--ink);
   font-weight: 700;
   font-size: 0.9375rem;
+  text-align: center;
 }
 .pdp__cart {
   display: block;
