@@ -5,6 +5,7 @@ import HeroShader from "../components/HeroShader.astro";
 import Navbar from "../components/Navbar.astro";
 import ProcessSection from "../components/ProcessSection.astro";
 import ServicesSection from "../components/ServicesSection.astro";
+import snugMark from "../assets/snug/snug-mark.png?url";
 ---
 
 <BaseLayout>
@@ -19,6 +20,14 @@ import ServicesSection from "../components/ServicesSection.astro";
 
       {/* Hero Content (z-20) */}
       <div class="flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-20 relative pointer-events-auto">
+        <a
+          href="/snug"
+          class="group self-start inline-flex items-center gap-2.5 rounded-full border border-n-700/15 bg-white/70 hover:border-n-700/40 backdrop-blur-sm pl-1.5 pr-4 py-1.5 mb-6 sm:mb-8 transition-colors duration-200"
+        >
+          <img src={snugMark} alt="" width="28" height="28" class="w-7 h-7 rounded-full bg-[#111111]" />
+          <span class="font-sans text-[12px] sm:text-[13px] text-n-700"><strong class="font-bold">Meet Snug</strong>, our Shopify size finder</span>
+          <span aria-hidden="true" class="text-brand-orange text-[13px] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+        </a>
         <h1 class="font-serif text-[clamp(2.25rem,6.5vw,5rem)] font-normal leading-[1.05] tracking-[-0.03em] text-n-700 max-w-5xl">Accelerate your time <br class="hidden sm:block" /><span class="italic font-light text-brand-orange">to market.</span></h1>
 
         <p class="font-sans text-[15px] sm:text-[17px] text-n-500 max-w-[65ch] leading-[1.65] mt-6 sm:mt-8">
